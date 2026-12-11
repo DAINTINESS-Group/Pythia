@@ -25,6 +25,9 @@ import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.LabeledColumn;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.highlights.HolisticHighlight;
+import gr.uoi.cs.pythia.model.operation.OperationResult;
+import gr.uoi.cs.pythia.model.operation.OperationType;
+import gr.uoi.cs.pythia.model.operation.results.CorrelationAnalysisResult;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerInterface;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerFactory;
@@ -305,7 +308,8 @@ public class DatasetProfiler implements IDatasetProfiler {
 		logger.info(String.format("Duration of computeAllHistograms: %s / %sms", duration, duration.toMillis()));
 	}
 
-	private void computeAllPairsCorrelations() {
+
+	private OperationResult<CorrelationAnalysisResult> computeAllPairsCorrelations() {
 		Instant start = Instant.now();
 		
 		CorrelationProfilerFactory factory = new CorrelationProfilerFactory();
@@ -313,11 +317,18 @@ public class DatasetProfiler implements IDatasetProfiler {
 		calculator.computeProfile(dataset, datasetProfile);
 		logger.info(String.format("Computed Correlations Profile for dataset: '%s'", datasetProfile.getAlias()));
 		hasComputedAllPairsCorrelations = true;
-		
+
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
 		logger.info(String.format("Duration of computeAllPairsCorrelations: %s / %sms", duration, duration.toMillis()));
+
+		//collect the computed correlations into an analytical result
+		CorrelationAnalysisResult analysisResult = CorrelationAnalysisResult.fromProfile(datasetProfile.getColumns(), correlationsMethod);
+
+		//wrap the analytical result with the operation metadata
+		return new OperationResult<>(OperationType.CORRELATIONS, true,null,analysisResult);
 	}
+
 
 	private void extractAllDecisionTrees() throws IOException {
 		Instant start = Instant.now();
