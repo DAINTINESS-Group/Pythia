@@ -27,10 +27,7 @@ import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.highlights.HolisticHighlight;
 import gr.uoi.cs.pythia.model.operation.OperationResult;
 import gr.uoi.cs.pythia.model.operation.OperationType;
-import gr.uoi.cs.pythia.model.operation.results.CorrelationAnalysisResult;
-import gr.uoi.cs.pythia.model.operation.results.DescriptiveStatisticsAnalysisResult;
-import gr.uoi.cs.pythia.model.operation.results.HistogramAnalysisResult;
-import gr.uoi.cs.pythia.model.operation.results.OutlierAnalysisResult;
+import gr.uoi.cs.pythia.model.operation.results.*;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerInterface;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerFactory;
@@ -269,7 +266,11 @@ public class DatasetProfiler implements IDatasetProfiler {
 			OperationResult<CorrelationAnalysisResult> correlationResult = computeAllPairsCorrelations();
 			operationResults.add(correlationResult);
 		}
-		if (parameters.shouldRunDecisionTrees()) extractAllDecisionTrees();
+		if (parameters.shouldRunDecisionTrees()) {
+			//store the result of the decision tree analysis
+			OperationResult<DecisionTreeAnalysisResult> decisionTreeResult = extractAllDecisionTrees();
+			operationResults.add(decisionTreeResult);
+		}
 		if (parameters.shouldRunDominancePatterns()) identifyDominancePatterns();
 		if (parameters.shouldRunOutlierDetection()) {
 			//store the result of the outlier analysis
@@ -378,7 +379,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 	}
 
 
-	private void extractAllDecisionTrees() throws IOException {
+	private OperationResult<DecisionTreeAnalysisResult> extractAllDecisionTrees() throws IOException {
 		Instant start = Instant.now();
 		
 		DecisionTreeProfiler decisionTreeProfiler = new DecisionTreeProfiler(dataset, datasetProfile);
@@ -390,6 +391,16 @@ public class DatasetProfiler implements IDatasetProfiler {
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
 		logger.info(String.format("Duration of extractAllDecisionTrees: %s / %sms", duration, duration.toMillis()));
+
+		//collect decision trees in analytical result
+		DecisionTreeAnalysisResult analysisResult = DecisionTreeAnalysisResult.fromProfile(datasetProfile.getColumns());
+
+		return new OperationResult<>(
+				OperationType.DECISION_TREE,
+				true,
+				null,
+				analysisResult
+		);
 	}
 
 	private void identifyDominancePatterns() throws IOException {
