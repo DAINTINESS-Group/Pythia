@@ -29,6 +29,7 @@ import gr.uoi.cs.pythia.model.operation.OperationResult;
 import gr.uoi.cs.pythia.model.operation.OperationType;
 import gr.uoi.cs.pythia.model.operation.results.CorrelationAnalysisResult;
 import gr.uoi.cs.pythia.model.operation.results.DescriptiveStatisticsAnalysisResult;
+import gr.uoi.cs.pythia.model.operation.results.HistogramAnalysisResult;
 import gr.uoi.cs.pythia.model.operation.results.OutlierAnalysisResult;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerInterface;
@@ -258,7 +259,11 @@ public class DatasetProfiler implements IDatasetProfiler {
 
 			operationResults.add(descriptiveStatsResult);
 		}
-		if (parameters.shouldRunHistograms()) computeAllHistograms();
+		if (parameters.shouldRunHistograms()) {
+			//store the result of the histogram analysis
+			OperationResult<HistogramAnalysisResult> histogramResult = computeAllHistograms();
+			operationResults.add(histogramResult);
+		}
 		if (parameters.shouldRunAllPairsCorrelations()) {
 			//store the result of the correlation analysis
 			OperationResult<CorrelationAnalysisResult> correlationResult = computeAllPairsCorrelations();
@@ -326,7 +331,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 		);
 	}
 
-	private void computeAllHistograms() throws IOException {
+	private OperationResult<HistogramAnalysisResult> computeAllHistograms() throws IOException {
 		Instant start = Instant.now();
 		
 		HistogramProfiler histogramProfiler = new HistogramProfiler(datasetProfile, dataset,histogramParameters);
@@ -336,6 +341,19 @@ public class DatasetProfiler implements IDatasetProfiler {
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
 		logger.info(String.format("Duration of computeAllHistograms: %s / %sms", duration, duration.toMillis()));
+
+
+		//collect the histograms into an analytical result
+		HistogramAnalysisResult analysisResult = HistogramAnalysisResult.fromProfile(datasetProfile.getColumns());
+
+		//wrap the analytical result with the operation metadata
+		return new OperationResult<>(
+				OperationType.HISTOGRAM,
+				true,
+				null,
+				analysisResult
+
+		);
 	}
 
 
