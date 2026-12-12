@@ -28,6 +28,7 @@ import gr.uoi.cs.pythia.model.highlights.HolisticHighlight;
 import gr.uoi.cs.pythia.model.operation.OperationResult;
 import gr.uoi.cs.pythia.model.operation.OperationType;
 import gr.uoi.cs.pythia.model.operation.results.CorrelationAnalysisResult;
+import gr.uoi.cs.pythia.model.operation.results.OutlierAnalysisResult;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerInterface;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerFactory;
@@ -246,13 +247,25 @@ public class DatasetProfiler implements IDatasetProfiler {
 			throws IOException {
 		String path = parameters.getAuxiliaryDataOutputDirectory();
 		createOutputFolder(path);
+
+		//collects the results of executed profiling operations
+		List<OperationResult<?>> operationResults = new ArrayList<>();
 				
 		if (parameters.shouldRunDescriptiveStats()) computeDescriptiveStats();
 		if (parameters.shouldRunHistograms()) computeAllHistograms();
-		if (parameters.shouldRunAllPairsCorrelations()) computeAllPairsCorrelations();
+		if (parameters.shouldRunAllPairsCorrelations()) {
+			//store the result of the correlation analysis
+			OperationResult<CorrelationAnalysisResult> correlationResult = computeAllPairsCorrelations();
+			operationResults.add(correlationResult);
+		}
 		if (parameters.shouldRunDecisionTrees()) extractAllDecisionTrees();
 		if (parameters.shouldRunDominancePatterns()) identifyDominancePatterns();
-		if (parameters.shouldRunOutlierDetection()) identifyOutliers();
+		if (parameters.shouldRunOutlierDetection()) {
+			//store the result of the outlier analysis
+			OperationResult<OutlierAnalysisResult> outlierResult = identifyOutliers();
+			operationResults.add(outlierResult);
+
+		}
 		if (parameters.shouldRunRegression()) performRegression();
 		if (parameters.shouldRunClustering()) performClustering();
 		
@@ -365,7 +378,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 		logger.info(String.format("Duration of identifyDominancePatterns: %s / %sms", duration, duration.toMillis()));
 	}
 
-	private void identifyOutliers(){
+	private OperationResult<OutlierAnalysisResult> identifyOutliers(){
 		Instant start = Instant.now();
 		if (!hasComputedDescriptiveStats) computeDescriptiveStats();
 		OutlierProfilerFactory factory = new OutlierProfilerFactory();
@@ -380,6 +393,21 @@ public class DatasetProfiler implements IDatasetProfiler {
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
 		logger.info(String.format("Duration of identifyOutliers: %s / %sms", duration, duration.toMillis()));
+
+		//collect the detected outliers into an analytical result
+		OutlierAnalysisResult analysisResult = OutlierAnalysisResult.fromProfile(
+				datasetProfile.getColumns(),
+				outlierType,
+				outlierThreshold
+		);
+
+		//wrap the analytical result with the operation metadata
+		return new OperationResult<>(
+				OperationType.OUTLIER_DETECTION,
+				true,
+				null,
+				analysisResult
+		);
 	}
 
 	
