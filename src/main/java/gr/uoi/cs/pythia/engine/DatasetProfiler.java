@@ -28,6 +28,7 @@ import gr.uoi.cs.pythia.model.highlights.HolisticHighlight;
 import gr.uoi.cs.pythia.model.operation.OperationResult;
 import gr.uoi.cs.pythia.model.operation.OperationType;
 import gr.uoi.cs.pythia.model.operation.results.CorrelationAnalysisResult;
+import gr.uoi.cs.pythia.model.operation.results.DescriptiveStatisticsAnalysisResult;
 import gr.uoi.cs.pythia.model.operation.results.OutlierAnalysisResult;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerInterface;
@@ -250,8 +251,13 @@ public class DatasetProfiler implements IDatasetProfiler {
 
 		//collects the results of executed profiling operations
 		List<OperationResult<?>> operationResults = new ArrayList<>();
-				
-		if (parameters.shouldRunDescriptiveStats()) computeDescriptiveStats();
+
+		if (parameters.shouldRunDescriptiveStats()) {
+			//store the result of the desc.stats analysis
+			OperationResult<DescriptiveStatisticsAnalysisResult> descriptiveStatsResult = computeDescriptiveStats();
+
+			operationResults.add(descriptiveStatsResult);
+		}
 		if (parameters.shouldRunHistograms()) computeAllHistograms();
 		if (parameters.shouldRunAllPairsCorrelations()) {
 			//store the result of the correlation analysis
@@ -293,7 +299,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 		datasetProfile.setAuxiliaryDataOutputDirectory(outputDirectory);
 	}
 
-	private void computeDescriptiveStats() {
+	private OperationResult<DescriptiveStatisticsAnalysisResult> computeDescriptiveStats() {
 		Instant start = Instant.now();
 		
 		DescriptiveStatisticsProfilerFactory factory = new DescriptiveStatisticsProfilerFactory();
@@ -306,7 +312,18 @@ public class DatasetProfiler implements IDatasetProfiler {
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
 		logger.info(String.format("Duration of computeDescriptiveStats: %s / %sms", duration, duration.toMillis()));
-		
+
+
+		//collect the descriptive statistics into an analytical result
+		DescriptiveStatisticsAnalysisResult analysisResult = DescriptiveStatisticsAnalysisResult.fromProfile(datasetProfile.getColumns());
+
+		//wrap the analytical result with the operation metadata
+		return new OperationResult<>(
+				OperationType.DESCRIPTIVE_STATISTICS,
+				true,
+				null,
+				analysisResult
+		);
 	}
 
 	private void computeAllHistograms() throws IOException {
