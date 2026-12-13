@@ -271,7 +271,12 @@ public class DatasetProfiler implements IDatasetProfiler {
 			OperationResult<DecisionTreeAnalysisResult> decisionTreeResult = extractAllDecisionTrees();
 			operationResults.add(decisionTreeResult);
 		}
-		if (parameters.shouldRunDominancePatterns()) identifyDominancePatterns();
+		if (parameters.shouldRunDominancePatterns()) {
+			//store the result of the dominance analysis
+			OperationResult<DominanceAnalysisResult> dominanceResult = identifyDominancePatterns();
+
+			operationResults.add(dominanceResult);
+		}
 		if (parameters.shouldRunOutlierDetection()) {
 			//store the result of the outlier analysis
 			OperationResult<OutlierAnalysisResult> outlierResult = identifyOutliers();
@@ -403,14 +408,19 @@ public class DatasetProfiler implements IDatasetProfiler {
 		);
 	}
 
-	private void identifyDominancePatterns() throws IOException {
+	private OperationResult<DominanceAnalysisResult> identifyDominancePatterns() throws IOException {
 		Instant start = Instant.now();
 		
 		if (!hasDeclaredDominanceParameters()) {
 			logger.info(String.format(
 					"Dominance parameters not declared. " +
 					"Skipped dominance identification for dataset %s", datasetProfile.getAlias()));
-			return;
+			return new OperationResult<>(
+					OperationType.DOMINANCE,
+					false,
+					"DOMINANCE_PARAMETERS_NOT_DECLARED",
+					null
+			);
 		}
 		if (!hasComputedDescriptiveStats) computeDescriptiveStats();
 		if (!hasComputedAllPairsCorrelations) computeAllPairsCorrelations();
@@ -422,6 +432,17 @@ public class DatasetProfiler implements IDatasetProfiler {
 		
 		Duration duration = Duration.between(start, Instant.now());
 		logger.info(String.format("Duration of identifyDominancePatterns: %s / %sms", duration, duration.toMillis()));
+
+		//collect dominance findings from the patterns profile
+		DominanceAnalysisResult analysisResult = DominanceAnalysisResult.fromProfile(datasetProfile.getPatternsProfile());
+
+		//wrap the analytical result with the operation metadata
+		return new OperationResult<>(
+				OperationType.DOMINANCE,
+				true,
+				null,
+				analysisResult
+		);
 	}
 
 	private OperationResult<OutlierAnalysisResult> identifyOutliers(){
