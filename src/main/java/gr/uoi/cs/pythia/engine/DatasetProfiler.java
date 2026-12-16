@@ -23,6 +23,7 @@ import gr.uoi.cs.pythia.labeling.RuleSet;
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.LabeledColumn;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.highlights.HolisticHighlight;
 import gr.uoi.cs.pythia.model.operation.OperationResult;
@@ -283,7 +284,11 @@ public class DatasetProfiler implements IDatasetProfiler {
 			operationResults.add(outlierResult);
 
 		}
-		if (parameters.shouldRunRegression()) performRegression();
+		if (parameters.shouldRunRegression()){
+			//store the result of the regression analysis
+			OperationResult<RegressionAnalysisResult> regressionResult = performRegression();
+			operationResults.add(regressionResult);
+		}
 		if (parameters.shouldRunClustering()) performClustering();
 		
 		this.extractHighlightsForStorytelling(parameters.getHighLightsParameters(), parameters.shouldRunDescriptiveStats(),
@@ -365,7 +370,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 
 	private OperationResult<CorrelationAnalysisResult> computeAllPairsCorrelations() {
 		Instant start = Instant.now();
-		
+
 		CorrelationProfilerFactory factory = new CorrelationProfilerFactory();
 		CorrelationProfilerInterface calculator = factory.createCorrelationProfiler(correlationsMethod);
 		calculator.computeProfile(dataset, datasetProfile);
@@ -478,21 +483,39 @@ public class DatasetProfiler implements IDatasetProfiler {
 	}
 
 	
-	private void performRegression() {
+	private OperationResult<RegressionAnalysisResult> performRegression() {
 		Instant start = Instant.now();
 		if (!hasComputedAllPairsCorrelations) computeAllPairsCorrelations();
-		
+
+        //create a list to collect all regression findings
+        List<RegressionFinding> findings = new ArrayList<>();
+
 		for(RegressionProfilerParameters regressionParameters : regressionRequest.getRegressionParameters()) {
 			RegressionProfilerFactory factory = new RegressionProfilerFactory();
 			RegressionProfilerInterface regressionProfiler = factory.createRegressionProfiler(regressionParameters, datasetProfile);
 
-			regressionProfiler.computeProfile(dataset);
+			//execute regression and retrieve its analytical result
+            RegressionProfile regressionProfile = regressionProfiler.computeProfile(dataset);
+
+			//store the returned regression model as a finding
+			findings.add(new RegressionFinding(regressionProfile));
 		}
 
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
 		logger.info(String.format("Performed regression for dataset %s", datasetProfile.getAlias()));
 		logger.info(String.format("Duration of performRegression: %s / %sms", duration, duration.toMillis()));
+
+		//create the complete analytical result
+		RegressionAnalysisResult analysisResult = new RegressionAnalysisResult(findings);
+
+		//wrap the analytical result with the operation metadata
+		return new OperationResult<>(
+				OperationType.REGRESSION,
+				true,
+				null,
+				analysisResult
+		);
 	}
 	
 	private void performClustering()  {
