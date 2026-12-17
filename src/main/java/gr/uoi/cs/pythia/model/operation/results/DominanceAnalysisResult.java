@@ -1,6 +1,6 @@
 package gr.uoi.cs.pythia.model.operation.results;
 
-import gr.uoi.cs.pythia.model.PatternsProfile;
+import gr.uoi.cs.pythia.model.patterns.PatternsProfile;
 import gr.uoi.cs.pythia.model.dominance.DominanceResult;
 import org.apache.spark.sql.Row;
 

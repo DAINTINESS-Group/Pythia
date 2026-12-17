@@ -25,6 +25,8 @@ import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.LabeledColumn;
 import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
+import gr.uoi.cs.pythia.model.clustering.Cluster;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
 import gr.uoi.cs.pythia.model.highlights.HolisticHighlight;
 import gr.uoi.cs.pythia.model.operation.OperationResult;
 import gr.uoi.cs.pythia.model.operation.OperationType;
@@ -289,7 +291,11 @@ public class DatasetProfiler implements IDatasetProfiler {
 			OperationResult<RegressionAnalysisResult> regressionResult = performRegression();
 			operationResults.add(regressionResult);
 		}
-		if (parameters.shouldRunClustering()) performClustering();
+		if (parameters.shouldRunClustering()) {
+			//store result of the clustering analysis
+			OperationResult<ClusteringAnalysisResult> clusteringResult = performClustering();
+			operationResults.add(clusteringResult);
+		}
 		
 		this.extractHighlightsForStorytelling(parameters.getHighLightsParameters(), parameters.shouldRunDescriptiveStats(),
 				parameters.shouldRunHistograms(),
@@ -518,17 +524,39 @@ public class DatasetProfiler implements IDatasetProfiler {
 		);
 	}
 	
-	private void performClustering()  {
+	private OperationResult<ClusteringAnalysisResult> performClustering()  {
 		Instant start = Instant.now();
-		
-		ClusteringProfilerFactory clusteringFactory = new ClusteringProfilerFactory();
-		ClusteringProfilerInterface clusteringProfiler = clusteringFactory.createClusteringProfiler(clusteringParameters, datasetProfile);
-		clusteringProfiler.computeProfile(dataset);
+
+        ClusteringProfilerFactory clusteringFactory = new ClusteringProfilerFactory();
+        ClusteringProfilerInterface clusteringProfiler =
+                clusteringFactory.createClusteringProfiler(clusteringParameters, datasetProfile);
+
+		//execute clustering and retrieve its analytical result
+        ClusteringProfile clusteringProfile = clusteringProfiler.computeProfile(dataset);
+
+		//create list to collect clustering findings
+		List<ClusteringFinding> findings = new ArrayList<>();
+
+		//store each cluster as an individual finding
+		for(Cluster cluster: clusteringProfile.getClusters()){
+			findings.add(new ClusteringFinding(cluster));
+		}
 		
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
 		logger.info(String.format("Performed clustering for dataset %s", datasetProfile.getAlias()));
 		logger.info(String.format("Duration of performClustering: %s / %sms", duration, duration.toMillis()));
+
+		//create complete analytical result
+		ClusteringAnalysisResult analysisResult = new ClusteringAnalysisResult(clusteringProfile, findings);
+
+		//wrap analytical result with operation metadata
+		return new OperationResult<>(
+				OperationType.CLUSTERING,
+				true,
+				null,
+				analysisResult
+		);
 	}
 
 	@Override
