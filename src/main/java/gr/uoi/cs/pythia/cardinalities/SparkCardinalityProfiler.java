@@ -1,6 +1,6 @@
 package gr.uoi.cs.pythia.cardinalities;
 
-import gr.uoi.cs.pythia.model.CardinalitiesProfile;
+import gr.uoi.cs.pythia.model.cardinalities.CardinalitiesProfile;
 import org.apache.spark.sql.Column;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;

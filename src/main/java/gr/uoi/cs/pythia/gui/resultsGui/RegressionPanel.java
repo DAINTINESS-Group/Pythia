@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.gui.resultsGui;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.RegressionProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;

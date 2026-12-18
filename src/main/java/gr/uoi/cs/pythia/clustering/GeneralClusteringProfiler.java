@@ -1,5 +1,7 @@
 package gr.uoi.cs.pythia.clustering;
 
+import gr.uoi.cs.pythia.model.clustering.Cluster;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -18,7 +20,7 @@ import org.apache.spark.sql.Row;
 import org.apache.spark.sql.functions;
 
 import au.com.bytecode.opencsv.CSVWriter;
-import gr.uoi.cs.pythia.model.ClusteringProfile;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;

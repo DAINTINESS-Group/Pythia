@@ -28,8 +28,8 @@
       <operations public="false" package="false" protected="false" private="false" static="true"/>    
     </display>  
   </class>  
-  <class id="4" language="java" name="gr.uoi.cs.pythia.model.PatternsProfile" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/PatternsProfile.java" binary="false" corner="BOTTOM_RIGHT">    
+  <class id="4" language="java" name="gr.uoi.cs.pythia.model.patterns.PatternsProfile" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/patterns/PatternsProfile.java" binary="false" corner="BOTTOM_RIGHT">
     <position height="-1" width="-1" x="229" y="361"/>    
     <display autosize="true" stereotype="false" package="true" initial-value="false" signature="false" 
       sort-features="false" accessors="true" visibility="true">      

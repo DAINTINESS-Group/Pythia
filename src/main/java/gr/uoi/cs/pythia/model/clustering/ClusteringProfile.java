@@ -1,12 +1,10 @@
-package gr.uoi.cs.pythia.model;
+package gr.uoi.cs.pythia.model.clustering;
 
 import java.util.List;
 
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 
-import gr.uoi.cs.pythia.clustering.Cluster;
-import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 
 public class ClusteringProfile {
 	

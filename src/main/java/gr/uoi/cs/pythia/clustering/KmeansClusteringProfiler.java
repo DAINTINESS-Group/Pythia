@@ -1,12 +1,14 @@
 package gr.uoi.cs.pythia.clustering;
 
+import gr.uoi.cs.pythia.model.clustering.Cluster;
+
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 import org.apache.spark.ml.clustering.KMeansModel;
 import java.util.List;
 
 import org.apache.spark.ml.clustering.KMeans;
-import gr.uoi.cs.pythia.model.ClusteringProfile;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 

@@ -1,4 +1,4 @@
-package gr.uoi.cs.pythia.model;
+package gr.uoi.cs.pythia.model.outlier;
 
 import gr.uoi.cs.pythia.model.outlier.OutlierResult;
 import java.util.ArrayList;

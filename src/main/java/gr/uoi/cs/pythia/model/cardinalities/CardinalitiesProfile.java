@@ -1,4 +1,4 @@
-package gr.uoi.cs.pythia.model;
+package gr.uoi.cs.pythia.model.cardinalities;
 
 public class CardinalitiesProfile {
     private long numberOfDistinctValues;

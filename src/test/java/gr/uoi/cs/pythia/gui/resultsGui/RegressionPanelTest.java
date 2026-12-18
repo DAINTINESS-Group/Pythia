@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.gui.resultsGui;
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.RegressionProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
 import org.junit.After;
 import org.junit.Before;

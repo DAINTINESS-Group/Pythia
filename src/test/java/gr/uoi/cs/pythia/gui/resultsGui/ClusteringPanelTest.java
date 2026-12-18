@@ -1,8 +1,8 @@
 package gr.uoi.cs.pythia.gui.resultsGui;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.clustering.Cluster;
-import gr.uoi.cs.pythia.model.ClusteringProfile;
+import gr.uoi.cs.pythia.model.clustering.Cluster;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;

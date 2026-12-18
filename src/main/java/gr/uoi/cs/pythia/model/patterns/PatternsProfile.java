@@ -1,4 +1,4 @@
-package gr.uoi.cs.pythia.model;
+package gr.uoi.cs.pythia.model.patterns;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,63 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <class-diagram version="1.2.4" icons="true" automaticImage="PNG" always-add-relationships="true" generalizations="true" 
   realizations="true" associations="true" dependencies="true" nesting-relationships="true" router="FAN">  
-  <package id="1" language="java" name="gr.uoi.cs.pythia.model" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="499" y="30"/>    
-    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
-  </package>  
-  <package id="2" language="java" name="gr.uoi.cs.pythia.model.dominance" project="Pythia" 
+  <package id="1" language="java" name="gr.uoi.cs.pythia.model.dominance" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/dominance" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="109" y="222"/>    
+    <position height="50" width="213" x="561" y="217"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="3" language="java" name="gr.uoi.cs.pythia.model.highlights" project="Pythia" 
+  <package id="2" language="java" name="gr.uoi.cs.pythia.model.highlights" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/highlights" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="358" y="222"/>    
+    <position height="50" width="205" x="2112" y="127"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="3" language="java" name="gr.uoi.cs.pythia.model.descriptivestatistics" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/descriptivestatistics" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="266" x="1047" y="127"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
   <package id="4" language="java" name="gr.uoi.cs.pythia.model.outlier" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/outlier" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="594" y="222"/>    
+    <position height="50" width="186" x="2357" y="127"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="5" language="java" name="gr.uoi.cs.pythia.model.regression" project="Pythia" 
+  <package id="5" language="java" name="gr.uoi.cs.pythia.model.clustering" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/clustering" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="207" x="1865" y="127"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="6" language="java" name="gr.uoi.cs.pythia.model.cardinalities" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/cardinalities" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="220" x="1605" y="127"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="7" language="java" name="gr.uoi.cs.pythia.model.regression" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/regression" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="833" y="222"/>    
+    <position height="50" width="212" x="1353" y="127"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="6" language="java" name="gr.uoi.cs.pythia.model.histogram" project="Pythia" 
+  <package id="8" language="java" name="gr.uoi.cs.pythia.model.histogram" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/histogram" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="1083" y="222"/>    
+    <position height="50" width="208" x="799" y="127"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="7" language="java" name="gr.uoi.cs.pythia.model.decisiontree" project="Pythia" 
+  <package id="9" language="java" name="gr.uoi.cs.pythia.model.correlations" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/correlations" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="219" x="302" y="127"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="10" language="java" name="gr.uoi.cs.pythia.model.patterns" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/patterns" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="198" x="561" y="127"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="11" language="java" name="gr.uoi.cs.pythia.model.decisiontree" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/model/decisiontree" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="1337" y="222"/>    
+    <position height="50" width="221" x="41" y="127"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <dependency id="8">    
-    <end type="SOURCE" refId="1"/>    
-    <end type="TARGET" refId="2"/>  
+  <package id="12" language="java" name="gr.uoi.cs.pythia.model" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="147" x="1205" y="37"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <dependency id="13">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="8"/>  
   </dependency>  
-  <dependency id="9">    
-    <end type="SOURCE" refId="1"/>    
+  <dependency id="14">    
+    <end type="SOURCE" refId="10"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="15">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="9"/>  
+  </dependency>  
+  <dependency id="16">    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="12"/>  
+  </dependency>  
+  <dependency id="17">    
+    <end type="SOURCE" refId="12"/>    
     <end type="TARGET" refId="6"/>  
   </dependency>  
-  <dependency id="10">    
-    <end type="SOURCE" refId="1"/>    
+  <dependency id="18">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="10"/>  
+  </dependency>  
+  <dependency id="19">    
+    <end type="SOURCE" refId="12"/>    
     <end type="TARGET" refId="5"/>  
   </dependency>  
-  <dependency id="11">    
-    <end type="SOURCE" refId="1"/>    
+  <dependency id="20">    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="12"/>  
+  </dependency>  
+  <dependency id="21">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="22">    
+    <end type="SOURCE" refId="12"/>    
     <end type="TARGET" refId="4"/>  
   </dependency>  
-  <dependency id="12">    
-    <end type="SOURCE" refId="1"/>    
+  <dependency id="23">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="11"/>  
+  </dependency>  
+  <dependency id="24">    
+    <end type="SOURCE" refId="12"/>    
     <end type="TARGET" refId="7"/>  
   </dependency>  
-  <dependency id="13">    
-    <end type="SOURCE" refId="1"/>    
+  <dependency id="25">    
+    <end type="SOURCE" refId="12"/>    
     <end type="TARGET" refId="3"/>  
   </dependency>  
   <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 

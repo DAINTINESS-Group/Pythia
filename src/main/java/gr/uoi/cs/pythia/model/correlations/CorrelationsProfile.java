@@ -1,4 +1,4 @@
-package gr.uoi.cs.pythia.model;
+package gr.uoi.cs.pythia.model.correlations;
 
 import java.util.Map;
 

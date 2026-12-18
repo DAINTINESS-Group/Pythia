@@ -2,7 +2,7 @@ package gr.uoi.cs.pythia.gui.resultsGui;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.PatternsProfile;
+import gr.uoi.cs.pythia.model.patterns.PatternsProfile;
 import gr.uoi.cs.pythia.model.dominance.DominanceResult;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;

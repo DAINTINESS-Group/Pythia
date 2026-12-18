@@ -1,4 +1,4 @@
-package gr.uoi.cs.pythia.clustering;
+package gr.uoi.cs.pythia.model.clustering;
 
 import java.util.List;
 

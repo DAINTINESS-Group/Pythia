@@ -15,7 +15,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.RegressionProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
 
 public class LinearRegressionProfilerTests {

@@ -7,7 +7,7 @@ import org.apache.spark.sql.Row;
 import org.apache.commons.math3.stat.regression.SimpleRegression;
 
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.RegressionProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
 
 public class LinearRegressionProfiler extends GeneralRegressionProfiler  {

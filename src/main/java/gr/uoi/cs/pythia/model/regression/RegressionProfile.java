@@ -1,9 +1,10 @@
-package gr.uoi.cs.pythia.model;
+package gr.uoi.cs.pythia.model.regression;
+
+import gr.uoi.cs.pythia.model.Column;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import gr.uoi.cs.pythia.model.regression.RegressionType;
 
 public class RegressionProfile {
 	

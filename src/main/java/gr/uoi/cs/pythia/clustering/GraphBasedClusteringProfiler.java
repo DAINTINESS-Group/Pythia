@@ -1,5 +1,7 @@
 package gr.uoi.cs.pythia.clustering;
 
+import gr.uoi.cs.pythia.model.clustering.Cluster;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -14,7 +16,7 @@ import org.apache.spark.sql.functions;
 import org.apache.spark.sql.types.DataTypes;
 import org.apache.spark.sql.types.StructType;
 
-import gr.uoi.cs.pythia.model.ClusteringProfile;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 

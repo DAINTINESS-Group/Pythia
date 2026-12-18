@@ -19,8 +19,9 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </enumeration>  
-  <interface id="3" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfilerInterface" project="Pythia"
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfilerInterface.java" binary="false" corner="BOTTOM_RIGHT">
+  <interface id="3" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfilerInterface" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfilerInterface.java" binary="false" 
+    corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="280" y="334"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
@@ -28,8 +29,9 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </interface>  
-  <class id="4" language="java" name="gr.uoi.cs.pythia.outliers.ZScoreOutlierProfiler" project="Pythia"
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/ZScoreOutlierProfiler.java" binary="false" corner="BOTTOM_RIGHT">
+  <class id="4" language="java" name="gr.uoi.cs.pythia.outliers.ZScoreOutlierProfiler" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/ZScoreOutlierProfiler.java" binary="false" 
+    corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="749" y="561"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
@@ -37,8 +39,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </class>  
-  <class id="5" language="java" name="gr.uoi.cs.pythia.outliers.NormalizedScoreOutlierProfiler" project="Pythia"
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/NormalizedScoreOutlierProfiler.java" binary="false"
+  <class id="5" language="java" name="gr.uoi.cs.pythia.outliers.NormalizedScoreOutlierProfiler" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/NormalizedScoreOutlierProfiler.java" binary="false" 
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="180" y="560"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
@@ -47,8 +49,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </class>  
-  <class id="6" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfiler" project="Pythia"
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfiler.java" binary="false" corner="BOTTOM_RIGHT">
+  <class id="6" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfiler" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfiler.java" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="473" y="815"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
@@ -56,8 +58,9 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </class>  
-  <class id="7" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfilerFactory" project="Pythia"
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfilerFactory.java" binary="false" corner="BOTTOM_RIGHT">
+  <class id="7" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfilerFactory" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfilerFactory.java" binary="false" 
+    corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="664" y="332"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
@@ -67,7 +70,7 @@
   </class>  
   <class id="8" language="java" name="gr.uoi.cs.pythia.engine.DatasetProfiler" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/engine/DatasetProfiler.java" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="54" width="290" x="64" y="6"/>    
+    <position height="54" width="290" x="56" y="65"/>    
     <display autosize="false" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
       <attributes public="true" package="true" protected="true" private="true" static="true"/>      
@@ -75,61 +78,57 @@
     </display>  
   </class>  
   <dependency id="9">    
-    <end type="SOURCE" refId="8"/>    
-    <end type="TARGET" refId="7"/>  
-  </dependency>  
-  <realization id="10">    
-    <end type="SOURCE" refId="5"/>    
-    <end type="TARGET" refId="3"/>  
-  </realization>  
-  <generalization id="11">    
-    <end type="SOURCE" refId="4"/>    
-    <end type="TARGET" refId="6"/>  
-  </generalization>  
-  <dependency id="12">    
     <bendpoint x="484" y="341"/>    
     <end type="SOURCE" refId="7"/>    
     <end type="TARGET" refId="3"/>  
   </dependency>  
-  <dependency id="13">    
-    <end type="SOURCE" refId="5"/>    
-    <end type="TARGET" refId="1"/>  
-  </dependency>  
-  <dependency id="14">    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="2"/>  
-  </dependency>  
-  <generalization id="15">    
+  <generalization id="10">    
+    <end type="SOURCE" refId="4"/>    
+    <end type="TARGET" refId="6"/>  
+  </generalization>  
+  <generalization id="11">    
     <end type="SOURCE" refId="5"/>    
     <end type="TARGET" refId="6"/>  
   </generalization>  
-  <dependency id="16">    
+  <realization id="12">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="3"/>  
+  </realization>  
+  <dependency id="13">    
     <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="5"/>  
+    <end type="TARGET" refId="4"/>  
   </dependency>  
-  <association id="17">    
+  <association id="14">    
     <end type="SOURCE" refId="8" navigable="false">      
-      <attribute id="18" name="outlierType"/>      
-      <multiplicity id="19" minimum="0" maximum="1"/>    
+      <attribute id="15" name="outlierType">        
+        <position height="0" width="0" x="0" y="0"/>      
+      </attribute>      
+      <multiplicity id="16" minimum="0" maximum="1">        
+        <position height="0" width="0" x="0" y="0"/>      
+      </multiplicity>    
     </end>    
     <end type="TARGET" refId="2" navigable="true"/>    
     <display labels="true" multiplicity="true"/>  
   </association>  
-  <realization id="20">    
+  <realization id="17">    
     <end type="SOURCE" refId="4"/>    
     <end type="TARGET" refId="3"/>  
   </realization>  
-  <dependency id="21">    
+  <dependency id="18">    
     <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="4"/>  
+    <end type="TARGET" refId="2"/>  
   </dependency>  
-  <dependency id="22">    
-    <end type="SOURCE" refId="8"/>    
-    <end type="TARGET" refId="3"/>  
-  </dependency>  
-  <dependency id="23">    
+  <dependency id="19">    
     <end type="SOURCE" refId="4"/>    
     <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="20">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="21">    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="5"/>  
   </dependency>  
   <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
     sort-features="false" accessors="true" visibility="true">    

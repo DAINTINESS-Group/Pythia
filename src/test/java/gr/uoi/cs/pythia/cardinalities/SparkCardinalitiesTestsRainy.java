@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.cardinalities;
 
 import gr.uoi.cs.pythia.config.SparkConfig;
-import gr.uoi.cs.pythia.model.CardinalitiesProfile;
+import gr.uoi.cs.pythia.model.cardinalities.CardinalitiesProfile;
 import gr.uoi.cs.pythia.reader.IDatasetReaderFactory;
 import gr.uoi.cs.pythia.testshelpers.TestsDatasetSchemas;
 import gr.uoi.cs.pythia.testshelpers.TestsUtilities;

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.OutlierProfile;
+import gr.uoi.cs.pythia.model.outlier.OutlierProfile;
 import org.apache.commons.math3.distribution.NormalDistribution;
 
 import gr.uoi.cs.pythia.model.DatasetProfile;

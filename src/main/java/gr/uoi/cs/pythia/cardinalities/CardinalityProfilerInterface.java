@@ -1,6 +1,6 @@
 package gr.uoi.cs.pythia.cardinalities;
 
-import gr.uoi.cs.pythia.model.CardinalitiesProfile;
+import gr.uoi.cs.pythia.model.cardinalities.CardinalitiesProfile;
 
 /**
  * Interface for calculating cardinalities profile.

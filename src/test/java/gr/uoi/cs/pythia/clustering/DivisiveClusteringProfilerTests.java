@@ -1,5 +1,7 @@
 package gr.uoi.cs.pythia.clustering;
 
+import gr.uoi.cs.pythia.model.clustering.Cluster;
+
 import static org.junit.Assert.assertEquals;
 
 import java.util.ArrayList;
@@ -11,7 +13,7 @@ import org.apache.spark.sql.Row;
 import org.junit.Before;
 import org.junit.Test;
 
-import gr.uoi.cs.pythia.model.ClusteringProfile;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 

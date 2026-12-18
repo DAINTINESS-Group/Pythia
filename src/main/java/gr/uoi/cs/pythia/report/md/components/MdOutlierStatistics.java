@@ -2,7 +2,7 @@ package gr.uoi.cs.pythia.report.md.components;
 
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.OutlierProfile;
+import gr.uoi.cs.pythia.model.outlier.OutlierProfile;
 import gr.uoi.cs.pythia.model.outlier.OutlierResult;
 import gr.uoi.cs.pythia.report.md.structures.MdBasicStructures;
 import gr.uoi.cs.pythia.report.md.structures.MdTable;

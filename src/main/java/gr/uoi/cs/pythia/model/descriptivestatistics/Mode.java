@@ -1,4 +1,4 @@
-package gr.uoi.cs.pythia.model.DistributionsValues;
+package gr.uoi.cs.pythia.model.descriptivestatistics;
 
 public class Mode {
 

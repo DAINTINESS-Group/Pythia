@@ -1,6 +1,10 @@
 package gr.uoi.cs.pythia.report;
 
-import gr.uoi.cs.pythia.clustering.Cluster;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
+import gr.uoi.cs.pythia.model.patterns.PatternsProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
+
+import gr.uoi.cs.pythia.model.clustering.Cluster;
 import gr.uoi.cs.pythia.model.*;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.dominance.DominanceResult;

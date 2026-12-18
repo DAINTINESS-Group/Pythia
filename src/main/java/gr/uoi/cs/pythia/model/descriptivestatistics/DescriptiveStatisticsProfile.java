@@ -1,4 +1,4 @@
-package gr.uoi.cs.pythia.model;
+package gr.uoi.cs.pythia.model.descriptivestatistics;
 
 import java.util.List;
 

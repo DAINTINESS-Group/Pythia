@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.report.md.components;
 
 import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.DescriptiveStatisticsProfile;
+import gr.uoi.cs.pythia.model.descriptivestatistics.DescriptiveStatisticsProfile;
 import gr.uoi.cs.pythia.report.md.structures.MdBasicStructures;
 import gr.uoi.cs.pythia.report.md.structures.MdTable;
 

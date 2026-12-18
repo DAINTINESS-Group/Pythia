@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.gui.resultsGui;
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.OutlierProfile;
+import gr.uoi.cs.pythia.model.outlier.OutlierProfile;
 import gr.uoi.cs.pythia.model.outlier.OutlierResult;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import gr.uoi.cs.pythia.model.CardinalitiesProfile;
+import gr.uoi.cs.pythia.model.cardinalities.CardinalitiesProfile;
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.report.md.structures.MdBasicStructures;
