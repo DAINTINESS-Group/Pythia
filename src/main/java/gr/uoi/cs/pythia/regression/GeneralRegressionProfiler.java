@@ -9,7 +9,6 @@ import org.apache.commons.math3.distribution.TDistribution;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 
-import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
@@ -43,12 +42,9 @@ public abstract class GeneralRegressionProfiler implements RegressionProfilerInt
 		
 			RegressionProfile newRegression = new RegressionProfile();
 			
-			List<Column> independentVariables = new ArrayList<>();
-			for(String columnName : independentVariablesNames)	independentVariables.add(datasetProfile.getColumn(columnName));
-			
-			newRegression.setIndependentVariables(independentVariables);
+			newRegression.setIndependentVariables(new ArrayList<>(independentVariablesNames));
 			newRegression.setIndependentVariablesValues(independentVariablesValues);		
-			newRegression.setDependentVariable(datasetProfile.getColumn(dependentVariableName));
+			newRegression.setDependentVariable(dependentVariableName);
 			newRegression.setDependentVariableValues(dependentVariableValues);
 			newRegression.setType(regressionType);
 			newRegression.setSlopes(slopes);

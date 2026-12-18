@@ -1,7 +1,6 @@
 package gr.uoi.cs.pythia.gui.resultsGui;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
@@ -137,10 +136,7 @@ public class RegressionPanelTest {
      */
     private RegressionProfile createFakeRegressionProfile() {
         // Create fake independent variables
-        List<Column> independentVars = Arrays.asList(
-                new Column(0, "X1", "Description for X1"),
-                new Column(1, "X2", "Description for X2")
-        );
+        List<String> independentVars = Arrays.asList("X1", "X2");
 
         // Create fake values for independent variables
         List<List<Double>> independentVarsValues = Arrays.asList(
@@ -152,7 +148,7 @@ public class RegressionPanelTest {
         List<Double> dependentVarsValues = Arrays.asList(10.0, 20.0, 30.0);  // Values for Y
 
         // Create the dependent variable column
-        Column dependentVar = new Column(2, "Y", "Description for Y");
+        String dependentVar = "Y";
 
         // Create the regression profile
         RegressionProfile regressionProfile = new RegressionProfile();

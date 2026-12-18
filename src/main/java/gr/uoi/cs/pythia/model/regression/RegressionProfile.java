@@ -1,17 +1,15 @@
 package gr.uoi.cs.pythia.model.regression;
 
-import gr.uoi.cs.pythia.model.Column;
-
 import java.util.ArrayList;
 import java.util.List;
 
 
 public class RegressionProfile {
 	
-	private List<Column> independentVariables;
+	private List<String> independentVariables;
 	private List<List<Double>> independentVariablesValues;
 	
-	private Column dependentVariable;
+	private String dependentVariable;
 	private List<Double> dependentVariableValues;
 	
 	private RegressionType type;
@@ -33,7 +31,7 @@ public class RegressionProfile {
 		pValues = new ArrayList<>();
 	}
 
-	public List<Column> getIndependentVariables() {
+	public List<String> getIndependentVariables() {
 		return independentVariables;
 	}
 
@@ -43,7 +41,7 @@ public class RegressionProfile {
 	}
 
 
-	public Column getDependentVariable() {
+	public String getDependentVariable() {
 		return dependentVariable;
 	}
 
@@ -83,7 +81,7 @@ public class RegressionProfile {
 	}
 
 
-	public void setIndependentVariables(List<Column> independentVariables) {
+	public void setIndependentVariables(List<String> independentVariables) {
 		this.independentVariables = independentVariables;
 	}
 
@@ -93,7 +91,7 @@ public class RegressionProfile {
 	}
 
 
-	public void setDependentVariable(Column dependentVariable) {
+	public void setDependentVariable(String dependentVariable) {
 		this.dependentVariable = dependentVariable;
 	}
 
@@ -138,15 +136,15 @@ public class RegressionProfile {
 		String independentPart = "";
 		if(type == RegressionType.LINEAR || type == RegressionType.MULTIPLE_LINEAR || type == RegressionType.AUTOMATED) {
 			for(int i=0; i<independentVariables.size();i++) {
-				independentPart += " + " + slopes.get(i) + "*" + independentVariables.get(i).getName();
+				independentPart += " + " + slopes.get(i) + "*" + independentVariables.get(i);
 			}
 		}
 		else if(type == RegressionType.POLYNOMIAL) {
 			for(int i=0; i<slopes.size();i++) {
-				independentPart += " + " + slopes.get(i) + "*" + independentVariables.get(0).getName() + "^(" + (i+1) + ")";
+				independentPart += " + " + slopes.get(i) + "*" + independentVariables.get(0) + "^(" + (i+1) + ")";
 			}
 		}
-		return dependentVariable.getName() + " = " + intercept + independentPart;
+		return dependentVariable + " = " + intercept + independentPart;
 	}
 
 }

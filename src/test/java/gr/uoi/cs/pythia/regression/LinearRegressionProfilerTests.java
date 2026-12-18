@@ -35,8 +35,8 @@ public class LinearRegressionProfilerTests {
 		DecimalFormat decimalFormat = new DecimalFormat("#.###", new DecimalFormatSymbols(Locale.ENGLISH));
 		RegressionProfile result = regressionProfiler.computeProfile(dataset);
 
-		String independentVariableName = result.getIndependentVariables().get(0).getName();
-		String dependentVariableName = result.getDependentVariable().getName();
+		String independentVariableName = result.getIndependentVariables().get(0);
+		String dependentVariableName = result.getDependentVariable();
 		RegressionType regressionType = result.getType();
 		double slope = Double.parseDouble(decimalFormat.format(result.getSlopes().get(0)));
 		double intercept = Double.parseDouble(decimalFormat.format(result.getIntercept()));

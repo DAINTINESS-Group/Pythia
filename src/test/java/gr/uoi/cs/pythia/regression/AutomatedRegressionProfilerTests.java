@@ -12,7 +12,6 @@ import org.apache.spark.sql.Row;
 import org.junit.Before;
 import org.junit.Test;
 
-import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
@@ -34,9 +33,8 @@ private RegressionProfilerInterface regressionProfiler;
 		Dataset<Row> dataset = AllRegressionTests.regressionResource.getDataset();
 		RegressionProfile result = regressionProfiler.computeProfile(dataset);		
 		
-		List<String> independentVariableNames = new ArrayList<String>();
-		for(Column column : result.getIndependentVariables()) independentVariableNames.add(column.getName());
-		String dependentVariableName = result.getDependentVariable().getName();
+		List<String> independentVariableNames = result.getIndependentVariables();
+		String dependentVariableName = result.getDependentVariable();
 		RegressionType regressionType = result.getType();
 		List<Double> actualSlopes = result.getSlopes();
 		double intercept = result.getIntercept();
