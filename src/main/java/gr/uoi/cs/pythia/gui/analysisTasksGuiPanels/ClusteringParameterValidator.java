@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.clustering.ClusteringParameters;
+import gr.uoi.cs.pythia.clustering.ClusteringProfilerParameters;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -12,10 +12,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ClusteringParameterValidator implements ParameterValidator<ClusteringParameters> {
+public class ClusteringParameterValidator implements ParameterValidator<ClusteringProfilerParameters> {
 
     @Override
-    public ClusteringParameters validateAndCreate(Map<String, JComponent> inputFields) {
+    public ClusteringProfilerParameters validateAndCreate(Map<String, JComponent> inputFields) {
         String type = (String) ((JComboBox<?>) inputFields.get("Clustering Type")).getSelectedItem();
         String numClustersStr = ((JTextField) inputFields.get("Number of Clusters")).getText();
         String featuresStr = ((JTextField) inputFields.get("Selected Features (comma-separated)")).getText();
@@ -58,7 +58,7 @@ public class ClusteringParameterValidator implements ParameterValidator<Clusteri
             }else{
                 return null;
             }
-            return new ClusteringParameters(clusteringType, numClusters, features);
+            return new ClusteringProfilerParameters(clusteringType, numClusters, features);
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(null, "Invalid number of clusters.", "Error", JOptionPane.ERROR_MESSAGE);
             return null;

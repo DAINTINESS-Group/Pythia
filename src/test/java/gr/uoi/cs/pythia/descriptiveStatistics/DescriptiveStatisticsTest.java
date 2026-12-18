@@ -1,6 +1,6 @@
 package gr.uoi.cs.pythia.descriptiveStatistics;
 
-import gr.uoi.cs.pythia.descriptivestatistics.DescriptiveStatisticsCalculator;
+import gr.uoi.cs.pythia.descriptivestatistics.DescriptiveStatisticsProfiler;
 import gr.uoi.cs.pythia.model.Column;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -73,7 +73,7 @@ public class DescriptiveStatisticsTest {
      */
     @Test
     public void testCalculateMode() {
-        DescriptiveStatisticsCalculator calculator = new DescriptiveStatisticsCalculator();
+        DescriptiveStatisticsProfiler calculator = new DescriptiveStatisticsProfiler();
         List<String> modes =  calculator.computeModeValues(dataset,column);
 
         assertNotNull(modes);
@@ -132,7 +132,7 @@ public class DescriptiveStatisticsTest {
                 .getOrCreate()
                 .createDataFrame(data, schema);
 
-        DescriptiveStatisticsCalculator calculator = new DescriptiveStatisticsCalculator();
+        DescriptiveStatisticsProfiler calculator = new DescriptiveStatisticsProfiler();
         calculator.computeModeValues(dataset,column);
         List<String> modes =  calculator.computeModeValues(dataset,column);
 

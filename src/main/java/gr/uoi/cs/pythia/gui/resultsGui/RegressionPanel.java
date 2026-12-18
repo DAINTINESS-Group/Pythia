@@ -2,8 +2,7 @@ package gr.uoi.cs.pythia.gui.resultsGui;
 
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.RegressionProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
@@ -58,7 +57,7 @@ public class RegressionPanel extends AnalysisPanel {
 
     private JTable createRegressionStatisticsTable(RegressionProfile profile) {
         String[] columnNames = {"Variable", "Slope", "Correlation", "P-Value"};
-        List<Column> independentVariables = profile.getIndependentVariables();
+        List<String> independentVariables = profile.getIndependentVariables();
         List<Double> slopes = profile.getSlopes();
         List<Double> correlations = profile.getCorrelations();
         List<Double> pValues = profile.getpValues();
@@ -70,7 +69,7 @@ public class RegressionPanel extends AnalysisPanel {
         int rowCount = independentVariables.size() + 2; // +2 Intercept,Error
         Object[][] data = new Object[rowCount][columnNames.length];
         for (int i = 0; i < independentVariables.size(); i++) {
-            data[i][0] = independentVariables.get(i) != null ? independentVariables.get(i).getName() : "N/A";
+            data[i][0] = independentVariables.get(i) != null ? independentVariables.get(i) : "N/A";
             data[i][1] = slopes.get(i) != null ? slopes.get(i) : "N/A";
             data[i][2] = correlations.get(i) != null ? correlations.get(i) : "N/A";
             data[i][3] = pValues.get(i) != null ? pValues.get(i) : "N/A";

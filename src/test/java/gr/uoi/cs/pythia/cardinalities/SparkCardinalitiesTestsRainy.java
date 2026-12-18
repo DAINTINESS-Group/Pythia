@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.cardinalities;
 
 import gr.uoi.cs.pythia.config.SparkConfig;
-import gr.uoi.cs.pythia.model.CardinalitiesProfile;
+import gr.uoi.cs.pythia.model.cardinalities.CardinalitiesProfile;
 import gr.uoi.cs.pythia.reader.IDatasetReaderFactory;
 import gr.uoi.cs.pythia.testshelpers.TestsDatasetSchemas;
 import gr.uoi.cs.pythia.testshelpers.TestsUtilities;
@@ -18,12 +18,12 @@ import java.util.Collections;
 import static org.junit.Assert.assertEquals;
 
 /**
- * Test class for verifying the functionality of the SparkCardinalitiesCalculator under rainy scenarios.
+ * Test class for verifying the functionality of the SparkCardinalityProfiler under rainy scenarios.
  */
 public class SparkCardinalitiesTestsRainy {
 
-    private ICardinalitiesCalculator cardinalitiesTasks;
-    private final CardinalitiesCalculatorFactory factory = new CardinalitiesCalculatorFactory();
+    private CardinalityProfilerInterface cardinalitiesTasks;
+    private final CardinalityProfilerFactory factory = new CardinalityProfilerFactory();
     private Dataset<Row> dataset;
     private SparkSession session;
     private CardinalitiesProfile profile;
@@ -39,7 +39,7 @@ public class SparkCardinalitiesTestsRainy {
         initializeDatasetWithReadTask();
         StructField[] fields = dataset.schema().fields();
         String columnName = fields[0].name();
-        cardinalitiesTasks = factory.createCardinalitiesCalculator(dataset, columnName);
+        cardinalitiesTasks = factory.createCardinalityProfiler(dataset, columnName);
 
     }
 
@@ -68,8 +68,8 @@ public class SparkCardinalitiesTestsRainy {
     }
 
     private void setNullParametersDatasetColumnName(){
-        cardinalitiesTasks = factory.createCardinalitiesCalculator(null, null);
-        profile = cardinalitiesTasks.computeCardinalityProfile();
+        cardinalitiesTasks = factory.createCardinalityProfiler(null, null);
+        profile = cardinalitiesTasks.computeProfile();
     }
 
     /**
@@ -99,8 +99,8 @@ public class SparkCardinalitiesTestsRainy {
     private void setNullDatasetParameter(){
         StructField[] fields = dataset.schema().fields();
         String columnName = fields[0].name();
-        cardinalitiesTasks = factory.createCardinalitiesCalculator(null, columnName);
-        profile = cardinalitiesTasks.computeCardinalityProfile();
+        cardinalitiesTasks = factory.createCardinalityProfiler(null, columnName);
+        profile = cardinalitiesTasks.computeProfile();
     }
 
 
@@ -128,8 +128,8 @@ public class SparkCardinalitiesTestsRainy {
      */
     private void setNullColumnNameParameter(){
         // Execute the test scenario
-        cardinalitiesTasks = factory.createCardinalitiesCalculator(dataset, null);
-        profile = cardinalitiesTasks.computeCardinalityProfile();
+        cardinalitiesTasks = factory.createCardinalityProfiler(dataset, null);
+        profile = cardinalitiesTasks.computeProfile();
 
     }
 
@@ -159,8 +159,8 @@ public class SparkCardinalitiesTestsRainy {
         String columnName = "empty_column";
         StructType schema = new StructType().add(columnName, "string");
         Dataset<Row> emptyDataset = session.createDataFrame(Collections.emptyList(), schema);
-        cardinalitiesTasks = new SparkCardinalitiesCalculator(emptyDataset,columnName);
-        profile = cardinalitiesTasks.computeCardinalityProfile();
+        cardinalitiesTasks = new SparkCardinalityProfiler(emptyDataset,columnName);
+        profile = cardinalitiesTasks.computeProfile();
 
     }
 
@@ -229,8 +229,8 @@ public class SparkCardinalitiesTestsRainy {
      */
     private void setWrongColumnNameParameter(){
         String columnName = "Wrong_column";
-        cardinalitiesTasks = factory.createCardinalitiesCalculator(dataset, columnName);
-        profile = cardinalitiesTasks.computeCardinalityProfile();
+        cardinalitiesTasks = factory.createCardinalityProfiler(dataset, columnName);
+        profile = cardinalitiesTasks.computeProfile();
     }
     /**
      * Test case to verify the calculation of the number of null values in dataset.

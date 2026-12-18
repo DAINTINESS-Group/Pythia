@@ -25,7 +25,10 @@ public class DatasetInputPanel extends JPanel {
     public StructType currentStructType;
     private JDialog progressDialog;
 
-    public DatasetInputPanel() {
+    private final NavigationListener navigation;
+
+    public DatasetInputPanel(NavigationListener navigation) {
+        this.navigation = navigation;
         setLayout(new BorderLayout());
         setBackground(new Color(240, 240, 240));
         setupForm();
@@ -104,14 +107,15 @@ public class DatasetInputPanel extends JPanel {
             return;
         }
 
+        String schemaPath = pathSchemaField == null ? "" : pathSchemaField.getText().trim();
         registerButton.setEnabled(false);
         SwingUtilities.invokeLater(this::showProgressDialog);
 
         SwingWorker<Void, Void> worker = new SwingWorker<Void, Void>() {
             @Override
             protected Void doInBackground() throws Exception {
-                if (pathSchemaField != null && !pathSchemaField.getText().trim().isEmpty()) {
-                    AppController.getInstance().registerDataset(alias, path, pathSchemaField.getText().trim());
+                if (!schemaPath.isEmpty()) {
+                    AppController.getInstance().registerDataset(alias, path, schemaPath);
                 } else {
                     AppController.getInstance().registerDataset(alias, path);
                 }
@@ -120,20 +124,20 @@ public class DatasetInputPanel extends JPanel {
 
             @Override
             protected void done() {
+                hideProgressDialog();
                 try {
                     get();
-                    SwingUtilities.invokeLater(() -> {
-                        JOptionPane.showMessageDialog(null, "Dataset registered successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-                        hideProgressDialog();
-                        MainWindow.getMainWindow().setOnEditButton();
-                        MainWindow.getMainWindow().showNavigationPanel();
-                    });
+                    if (schemaPath.isEmpty()) {
+                        navigation.showDataTypeScores();
+                    }
+                    navigation.setOnEditButton();
+                    navigation.showNavigationPanel();
+                    JOptionPane.showMessageDialog(DatasetInputPanel.this, "Dataset registered successfully!",
+                            "Success", JOptionPane.INFORMATION_MESSAGE);
                 } catch (InterruptedException | ExecutionException ex) {
-                    SwingUtilities.invokeLater(() -> {
-                        JOptionPane.showMessageDialog(null, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-                        hideProgressDialog();
-                        registerButton.setEnabled(true);
-                    });
+                    registerButton.setEnabled(true);
+                    JOptionPane.showMessageDialog(DatasetInputPanel.this, "Error: " + ex.getMessage(),
+                            "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         };

@@ -1,6 +1,6 @@
 package gr.uoi.cs.pythia.decisiontree.dataprepararion;
 
-import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeParams;
+import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeProfilerParameters;
 import gr.uoi.cs.pythia.util.DatatypeFilterer;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -13,14 +13,14 @@ import java.util.List;
 public class AttributesFinder {
 
     private final Dataset<Row> dataset;
-    private final DecisionTreeParams decisionTreeParams;
+    private final DecisionTreeProfilerParameters decisionTreeParams;
     private final List<String> datasetColumns = new ArrayList<>();
     private final List<String> numericalFeatures = new ArrayList<>();
     private final List<String> categoricalFeatures = new ArrayList<>();
     private final List<String> categoricalFeaturesIndexed = new ArrayList<>();
     private final List<String> nonGeneratingAttributes = new ArrayList<>();
 
-    public AttributesFinder(DecisionTreeParams decisionTreeParams, Dataset<Row> dataset) {
+    public AttributesFinder(DecisionTreeProfilerParameters decisionTreeParams, Dataset<Row> dataset) {
         this.decisionTreeParams = decisionTreeParams;
         this.dataset = dataset;
         for (StructField field : dataset.schema().fields()) {

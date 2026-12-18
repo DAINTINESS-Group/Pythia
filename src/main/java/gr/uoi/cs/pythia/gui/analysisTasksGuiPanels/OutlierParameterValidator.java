@@ -2,15 +2,15 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
-import gr.uoi.cs.pythia.outliers.OutlierParameters;
+import gr.uoi.cs.pythia.outliers.OutlierProfilerParameters;
 
 import javax.swing.*;
 import java.util.HashMap;
 import java.util.Map;
 
-public class OutlierParameterValidator implements ParameterValidator<OutlierParameters> {
+public class OutlierParameterValidator implements ParameterValidator<OutlierProfilerParameters> {
     @Override
-    public OutlierParameters validateAndCreate(Map<String, JComponent> inputFields) {
+    public OutlierProfilerParameters validateAndCreate(Map<String, JComponent> inputFields) {
         String selectedOutlierType = (String) ((JComboBox<?>) inputFields.get("Select Outlier Type")).getSelectedItem();
         String thresholdText = ((JTextField) inputFields.get("Enter Threshold")).getText();
 
@@ -24,7 +24,7 @@ public class OutlierParameterValidator implements ParameterValidator<OutlierPara
             map.put("Z_SCORE", OutlierType.Z_SCORE);
             map.put("NORMALIZED_SCORE", OutlierType.NORMALIZED_SCORE);
             OutlierType type = map.get(selectedOutlierType);
-            return new OutlierParameters(type, threshold);
+            return new OutlierProfilerParameters(type, threshold);
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "threshold must be double value", "Input Error", JOptionPane.ERROR_MESSAGE);
             return null;

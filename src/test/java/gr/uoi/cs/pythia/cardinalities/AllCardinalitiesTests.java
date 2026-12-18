@@ -7,8 +7,8 @@ import org.junit.runners.Suite;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
-        SparkCardinalitiesCalculatorHappyScenario1Test.class,
-        SparkCardinalitiesCalculatorHappyScenario2Test.class,
+        SparkCardinalityProfilerHappyScenario1Test.class,
+        SparkCardinalityProfilerHappyScenario2Test.class,
         SparkCardinalitiesTestsRainy.class
 
 })

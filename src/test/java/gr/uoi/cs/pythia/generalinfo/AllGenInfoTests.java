@@ -6,8 +6,8 @@ import org.junit.runners.Suite;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
-    SparkBasicInfoCalculatorTesterHappy.class,
-        SparkBasicInfoCalculatorTesterRainy.class,
+    SparkGeneralInfoProfilerTesterHappy.class,
+        SparkGeneralInfoProfilerTesterRainy.class,
 })
 public class AllGenInfoTests {
 

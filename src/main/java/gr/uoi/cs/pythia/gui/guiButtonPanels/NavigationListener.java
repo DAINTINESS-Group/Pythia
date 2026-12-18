@@ -1,6 +1,10 @@
 package gr.uoi.cs.pythia.gui.guiButtonPanels;
 
-public interface NavigationListener{
+import java.awt.Component;
+
+public interface NavigationListener {
+    void showCard(Component component, String cardName);
+    void showDataTypeScores();
     void showNavigationPanel();
     void setOnShowResultsButton();
     void setOnEditButton();

@@ -2,12 +2,12 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.correlations.CorrelationsParameters;
+import gr.uoi.cs.pythia.correlations.CorrelationProfilerParameters;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class CorrelationsGUI extends AnalysisParametersGUI<CorrelationsParameters> {
+public class CorrelationsGUI extends AnalysisParametersGUI<CorrelationProfilerParameters> {
 
 
 	/**

@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.patterns;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.patterns.dominance.DominanceColumnSelectionMode;
 import gr.uoi.cs.pythia.patterns.dominance.DominanceColumnSelector;
-import gr.uoi.cs.pythia.patterns.dominance.DominanceParameters;
+import gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerParameters;
 import org.apache.spark.sql.AnalysisException;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -30,7 +30,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithExhaustiveMode() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(
+				new DominanceProfilerParameters(
 						DominanceColumnSelectionMode.EXHAUSTIVE, 
 						new String[] {}, new String[] {})
 				);
@@ -50,7 +50,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithSmartMode() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(
+				new DominanceProfilerParameters(
 						DominanceColumnSelectionMode.SMART, 
 						new String[] {}, new String[] {})
 				);
@@ -70,7 +70,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithUserSpecifiedOnlyMode() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(
+				new DominanceProfilerParameters(
 						DominanceColumnSelectionMode.USER_SPECIFIED_ONLY, 
 						new String[] {"mileage", "mpg", "price"}, 
 						new String[] {"manufacturer", "model", "year"})
@@ -91,7 +91,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithUserSpecifiedOnlyModeAndNoColumnsSpecified() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(
+				new DominanceProfilerParameters(
 						DominanceColumnSelectionMode.USER_SPECIFIED_ONLY, 
 						new String[] {}, new String[] {})
 				);
@@ -109,7 +109,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithExhaustiveModeAndPartialUserInput() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(
+				new DominanceProfilerParameters(
 						DominanceColumnSelectionMode.EXHAUSTIVE, 
 						new String[] {"mileage", "mpg"}, 
 						new String[] {"model"})
@@ -130,7 +130,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithInvalidColumnDataTypes() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(
+				new DominanceProfilerParameters(
 						DominanceColumnSelectionMode.USER_SPECIFIED_ONLY, 
 						new String[] {"manufacturer", "mpg", "price"}, 
 						new String[] {"mileage", "model", "year"})
@@ -147,7 +147,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithInvalidColumnNames() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(
+				new DominanceProfilerParameters(
 						DominanceColumnSelectionMode.USER_SPECIFIED_ONLY, 
 						new String[] {"manufacturer", "mpgG", "price"}, 
 						new String[] {"mileage2", "model", "year"})
@@ -164,7 +164,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithNullColumnParams() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(DominanceColumnSelectionMode.EXHAUSTIVE, null, null));
+				new DominanceProfilerParameters(DominanceColumnSelectionMode.EXHAUSTIVE, null, null));
 		
 		List<String> expectedMeasureCols = Arrays.asList(
 				new String[] {"price", "mileage", "tax", "mpg", "engineSize"});
@@ -181,7 +181,7 @@ public class DominanceColumnSelectorTests {
 	@Test
 	public void testSelectColumnsWithAllNullParams() {
 		DominanceColumnSelector columnSelector = new DominanceColumnSelector(
-				new DominanceParameters(null, null, null));
+				new DominanceProfilerParameters(null, null, null));
 		
 		List<String> expectedMeasureCols = Arrays.asList(
 				new String[] {"price", "mileage", "mpg", "engineSize"});

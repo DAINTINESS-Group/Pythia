@@ -18,11 +18,12 @@ import static org.junit.Assert.*;
 public class AnalysisSelectionPanelTest {
 
     private AnalysisSelectionPanel panel;
+    private final TestNavigation navigation = new TestNavigation();
 
     @Before
     public void setUp() {
         // Initialize the panel before each test
-        panel = new AnalysisSelectionPanel(null, null);
+        panel = new AnalysisSelectionPanel(null, null, navigation);
     }
 
     /**
@@ -71,6 +72,7 @@ public class AnalysisSelectionPanelTest {
         okButton.doClick();  // Simulate clicking the OK button
 
         // Assertions to ensure path and checkbox are set correctly
+        assertEquals("analysisTabs", navigation.cardName);
         assertNotNull(panel.getPath());
         assertEquals(testPath, panel.getPath());  // Check if the path is correctly set
         assertTrue(checkBoxes[0].isSelected());  // Ensure checkbox is selected

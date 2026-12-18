@@ -5,13 +5,13 @@ import gr.uoi.cs.pythia.engine.DatasetProfilerParameters;
 import gr.uoi.cs.pythia.engine.IDatasetProfiler;
 import gr.uoi.cs.pythia.engine.IDatasetProfilerFactory;
 import gr.uoi.cs.pythia.histogram.generator.HistogramGeneratorType;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
 import gr.uoi.cs.pythia.patterns.dominance.DominanceColumnSelectionMode;
-import gr.uoi.cs.pythia.regression.RegressionParameters;
+import gr.uoi.cs.pythia.regression.RegressionProfilerParameters;
 import gr.uoi.cs.pythia.regression.RegressionRequest;
 import gr.uoi.cs.pythia.testshelpers.TestsDatasetSchemas;
 import gr.uoi.cs.pythia.testshelpers.TestsUtilities;
@@ -57,13 +57,13 @@ public class ReportResource extends ExternalResource {
         datasetProfiler = new IDatasetProfilerFactory().createDatasetProfiler();
         CorrelationsMethod correlationsMethod = CorrelationsMethod.PEARSON;
         datasetProfiler.declareCorrelationsParameters(correlationsMethod);
-        datasetProfiler.declareHistogramParameters(new HistogramParameters(HistogramGeneratorType.KEEP_NANS,10));
+        datasetProfiler.declareHistogramParameters(new HistogramProfilerParameters(HistogramGeneratorType.KEEP_NANS,10));
         absoluteDatasetPath = TestsUtilities.getAbsoluteDatasetPath("people.json");
         datasetPath = TestsUtilities.getDatasetPath("people.json");
         datasetProfiler.registerDataset("people", absoluteDatasetPath, schema);
         datasetProfiler.declareOutlierParameters(OutlierType.Z_SCORE, 3.0);
         RegressionRequest regressionRequest = new RegressionRequest();
-        regressionRequest.addRegression(new RegressionParameters(
+        regressionRequest.addRegression(new RegressionProfilerParameters(
         		null, "age", RegressionType.AUTOMATED, 0.05));
         datasetProfiler.declareRegressionRequest(regressionRequest);
         //datasetProfiler.getDatasetProfile().getPatternsProfile().setOutlierType("Z Score");

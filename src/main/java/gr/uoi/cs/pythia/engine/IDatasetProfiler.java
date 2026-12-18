@@ -5,7 +5,7 @@ import java.util.List;
 
 import gr.uoi.cs.pythia.correlations.CorrelationsMethod;
 import gr.uoi.cs.pythia.datatypeIdentifier.ScoreCalculatorManager;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import org.apache.spark.sql.AnalysisException;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -127,7 +127,7 @@ public interface IDatasetProfiler {
 
 	void setDataset(Dataset<Row> dataset);
 
-	void declareHistogramParameters(HistogramParameters histogramParameters);
+	void declareHistogramParameters(HistogramProfilerParameters histogramParameters);
 
 	void declareCorrelationsParameters(CorrelationsMethod method);
 

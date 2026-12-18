@@ -1,6 +1,6 @@
 package gr.uoi.cs.pythia.decisiontree.dataprepararion;
 
-import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeParams;
+import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeProfilerParameters;
 import org.apache.spark.ml.feature.StringIndexer;
 import org.apache.spark.ml.feature.VectorAssembler;
 import org.apache.spark.sql.Dataset;
@@ -17,7 +17,7 @@ public class DecisionTreeDataProcessor {
     private final Dataset<Row> trainingData;
     private final Dataset<Row> testData;
 
-    public DecisionTreeDataProcessor(DecisionTreeParams decisionTreeParams, AttributesFinder attributesFinder,
+    public DecisionTreeDataProcessor(DecisionTreeProfilerParameters decisionTreeParams, AttributesFinder attributesFinder,
                                      Dataset<Row> dataset) {
         this.attributesFinder = attributesFinder;
         this.labeledColumnName = decisionTreeParams.getLabeledColumnName();

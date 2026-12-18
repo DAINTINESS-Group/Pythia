@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.decisiontree;
 
 import gr.uoi.cs.pythia.decisiontree.generator.DecisionTreeGeneratorFactory;
-import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeParams;
+import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeProfilerParameters;
 import gr.uoi.cs.pythia.model.decisiontree.DecisionTree;
 import org.junit.Test;
 
@@ -89,7 +89,7 @@ public class DecisionTreeAttributesTests {
     }
 
     private DecisionTree getDecisionTree(List<String> selectedFeatures) {
-        DecisionTreeParams decisionTreeParams = new DecisionTreeParams
+        DecisionTreeProfilerParameters decisionTreeParams = new DecisionTreeProfilerParameters
                 .Builder(AllDecisionTreeTests.dtResource.getRuleSet().getNewColumnName(),
                 AllDecisionTreeTests.dtResource.getTargetColumns())
                 .selectedFeatures(selectedFeatures)

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import gr.uoi.cs.pythia.model.OutlierProfile;
+import gr.uoi.cs.pythia.model.outlier.OutlierProfile;
 import org.apache.log4j.Logger;
 
 import gr.uoi.cs.pythia.model.Column;

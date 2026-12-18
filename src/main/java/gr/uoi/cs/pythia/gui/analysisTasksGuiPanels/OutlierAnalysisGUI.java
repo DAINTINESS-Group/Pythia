@@ -2,12 +2,12 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.outliers.OutlierParameters;
+import gr.uoi.cs.pythia.outliers.OutlierProfilerParameters;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class OutlierAnalysisGUI extends AnalysisParametersGUI<OutlierParameters> {
+public class OutlierAnalysisGUI extends AnalysisParametersGUI<OutlierProfilerParameters> {
 
 	/**
 	 * 

@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.decisiontree;
 
 import gr.uoi.cs.pythia.decisiontree.generator.DecisionTreeGeneratorFactory;
-import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeParams;
+import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeProfilerParameters;
 import gr.uoi.cs.pythia.model.decisiontree.DecisionTree;
 import gr.uoi.cs.pythia.model.decisiontree.DecisionTreePath;
 import org.junit.BeforeClass;
@@ -17,7 +17,7 @@ public class DecisionTreePathsTests {
 
     @BeforeClass
     public static void initializeDecisionTree() {
-        DecisionTreeParams decisionTreeParams = new DecisionTreeParams
+        DecisionTreeProfilerParameters decisionTreeParams = new DecisionTreeProfilerParameters
                 .Builder(AllDecisionTreeTests.dtResource.getRuleSet().getNewColumnName(),
                 AllDecisionTreeTests.dtResource.getTargetColumns())
                 .trainingToTestDataSplitRatio(new double[]{1, 0})

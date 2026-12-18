@@ -2,7 +2,7 @@ package gr.uoi.cs.pythia.gui.resultsGui;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.CorrelationsProfile;
+import gr.uoi.cs.pythia.model.correlations.CorrelationsProfile;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;

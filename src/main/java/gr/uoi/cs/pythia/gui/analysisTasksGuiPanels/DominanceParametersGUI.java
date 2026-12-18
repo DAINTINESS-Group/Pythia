@@ -2,12 +2,12 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.patterns.dominance.DominanceColumnSelectionMode;
-import gr.uoi.cs.pythia.patterns.dominance.DominanceParameters;
+import gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerParameters;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class DominanceParametersGUI extends AnalysisParametersGUI<DominanceParameters> {
+public class DominanceParametersGUI extends AnalysisParametersGUI<DominanceProfilerParameters> {
 
 	/**
 	 * 

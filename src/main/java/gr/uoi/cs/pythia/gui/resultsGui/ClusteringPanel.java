@@ -1,8 +1,8 @@
 package gr.uoi.cs.pythia.gui.resultsGui;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.clustering.Cluster;
-import gr.uoi.cs.pythia.model.ClusteringProfile;
+import gr.uoi.cs.pythia.model.clustering.Cluster;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;

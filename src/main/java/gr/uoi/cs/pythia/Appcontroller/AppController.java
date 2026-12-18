@@ -1,17 +1,17 @@
 package gr.uoi.cs.pythia.Appcontroller;
 
-import gr.uoi.cs.pythia.clustering.ClusteringParameters;
-import gr.uoi.cs.pythia.correlations.CorrelationsParameters;
+import gr.uoi.cs.pythia.clustering.ClusteringProfilerParameters;
+import gr.uoi.cs.pythia.correlations.CorrelationProfilerParameters;
 import gr.uoi.cs.pythia.datatypeIdentifier.ScoreCalculatorManager;
 import gr.uoi.cs.pythia.engine.DatasetProfiler;
 import gr.uoi.cs.pythia.engine.DatasetProfilerParameters;
 import gr.uoi.cs.pythia.engine.IDatasetProfiler;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import gr.uoi.cs.pythia.labeling.RuleSet;
-import gr.uoi.cs.pythia.model.Column;
+import gr.uoi.cs.pythia.util.HighlightParameters;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.outliers.OutlierParameters;
-import gr.uoi.cs.pythia.patterns.dominance.DominanceParameters;
+import gr.uoi.cs.pythia.outliers.OutlierProfilerParameters;
+import gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerParameters;
 import gr.uoi.cs.pythia.regression.RegressionRequest;
 import gr.uoi.cs.pythia.report.ReportParameters;
 import gr.uoi.cs.pythia.writer.DatasetWriterParameters;
@@ -70,6 +70,7 @@ public class AppController{
         pathSchema = loadSchema;
         StructType schema = readFile();
         profiler.registerDataset(alias, path, schema);
+        selectedDataTypes.clear();
         datasetProfile = profiler.getDatasetProfile();
         dataset = profiler.getDataset();
 
@@ -85,6 +86,8 @@ public class AppController{
             throw new IllegalArgumentException("Dataset path cannot be empty");
         }
         profiler.registerDataset(alias, path);
+        dataset = profiler.getDataset();
+        selectedDataTypes.clear();
         datasetProfile = profiler.getDatasetProfile();
 
     }
@@ -106,42 +109,24 @@ public class AppController{
                     if(fieldType instanceof DecimalType){
                         DataType targetType = findMaxScale(columnName);
                         dataset = dataset.withColumn(columnName, dataset.col(columnName).cast(targetType));
-                        updateColumnType(columnName, targetType);
                     } else if(fieldType instanceof BooleanType){
                         dataset = dataset.withColumn(columnName, functions.when(
                                         functions.lower(functions.col(columnName)).isin("true", "1", "yes", "on", "enabled", "ok"), true)
                                 .when(functions.lower(functions.col(columnName)).isin("false", "0", "no", "off", "disabled"), false)
                                 .otherwise(null));
-                        updateColumnType(columnName, DataTypes.BooleanType);
                     } else {
                         dataset = dataset.withColumn(columnName, dataset.col(columnName).cast(fieldType));
-                        updateColumnType(columnName, fieldType);
                     }
                 } catch (Exception e) {
                     System.err.println("Error casting column "+columnName+" to type "+fieldType+": "+e.getMessage());
                     dataset = dataset.withColumn(columnName, dataset.col(columnName).cast(DataTypes.StringType));
-                    updateColumnType(columnName, DataTypes.StringType);
                 }
             } else {
                 dataset = dataset.withColumn(columnName, dataset.col(columnName).cast(DataTypes.StringType));
-                updateColumnType(columnName, DataTypes.StringType);
             }
         }
         dataset.cache().count();
         profiler.setDataset(dataset);
-    }
-
-    private void updateColumnType(String columnName, DataType targetType){
-        if(profiler.getDatasetProfile()!=null){
-            List<Column> columnList = profiler.getDatasetProfile().getColumns();
-            for(Column column : columnList){
-                if(column.getName().equals(columnName)){
-                    column.setDatatype(targetType.toString());
-                    break;
-                }
-            }
-            profiler.getDatasetProfile().setColumns(columnList);
-        }
     }
 
     private DataType findMaxScale(String columnName){
@@ -219,9 +204,9 @@ public class AppController{
         profiler.computeLabeledColumn(ruleSet);
     }
 
-    public void declareDominanceParameters(DominanceParameters dominanceParameters){
-        // Check if DominanceParameters is null
-        Objects.requireNonNull(dominanceParameters, "DominanceParameters cannot be null");
+    public void declareDominanceParameters(DominanceProfilerParameters dominanceParameters){
+        // Check if DominanceProfilerParameters is null
+        Objects.requireNonNull(dominanceParameters, "DominanceProfilerParameters cannot be null");
         // Check if column selection mode is null
         Objects.requireNonNull(dominanceParameters.getColumnSelectionMode(), "Column selection mode cannot be null");
         // Check if dataset profile is null
@@ -235,6 +220,13 @@ public class AppController{
                 dominanceParameters.getColumnSelectionMode(),
                 dominanceParameters.getMeasurementColumns(),
                 dominanceParameters.getCoordinateColumns());
+    }
+
+    public void createDatasetProfileParameters(String path, boolean descriptiveStats, boolean histograms,
+            boolean correlations, boolean decisionTrees, boolean dominance, boolean outliers,
+            boolean regression, boolean clustering, HighlightParameters highlights) {
+        createDatasetProfileParameters(new DatasetProfilerParameters(path, descriptiveStats, histograms,
+                correlations, decisionTrees, dominance, outliers, regression, clustering, highlights));
     }
 
     public void createDatasetProfileParameters(DatasetProfilerParameters parameters){
@@ -273,9 +265,9 @@ public class AppController{
     }
 
 
-    public void declareClusteringParameters(ClusteringParameters clusteringParameters){
-        // Check if ClusteringParameters is null
-        Objects.requireNonNull(clusteringParameters, "ClusteringParameters cannot be null");
+    public void declareClusteringParameters(ClusteringProfilerParameters clusteringParameters){
+        // Check if ClusteringProfilerParameters is null
+        Objects.requireNonNull(clusteringParameters, "ClusteringProfilerParameters cannot be null");
 
         // Check if dataset profile is null
         if(datasetProfile==null){
@@ -290,7 +282,7 @@ public class AppController{
         );
     }
 
-    public void declareCorrelationsParameters(CorrelationsParameters correlationsParameters){
+    public void declareCorrelationsParameters(CorrelationProfilerParameters correlationsParameters){
         profiler.declareCorrelationsParameters(correlationsParameters.method);
     }
 
@@ -302,11 +294,11 @@ public class AppController{
         }
     }
 
-    public void declareHistogramParameters(HistogramParameters histogramParameters){
+    public void declareHistogramParameters(HistogramProfilerParameters histogramParameters){
         profiler.declareHistogramParameters(histogramParameters);
     }
 
-    public void declareOutlierParameters(OutlierParameters outlierParameters){
+    public void declareOutlierParameters(OutlierProfilerParameters outlierParameters){
         profiler.declareOutlierParameters(outlierParameters.type, outlierParameters.threshold);
     }
 
@@ -398,6 +390,10 @@ public class AppController{
             field.put("nullable", true); // You can change this if needed
             fields.put(field);
         }
+    }
+
+    public Map<String, Map<DataType, Integer>> getScoresPerColumnMap() {
+        return getScoreCalculatorManager().getScoresPerColumnMap();
     }
 
     public ScoreCalculatorManager getScoreCalculatorManager(){

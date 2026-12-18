@@ -4,7 +4,7 @@ import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.gui.analysisTasksGuiPanels.OutlierParameterValidator;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
-import gr.uoi.cs.pythia.outliers.OutlierParameters;
+import gr.uoi.cs.pythia.outliers.OutlierProfilerParameters;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 import org.apache.spark.sql.RowFactory;
@@ -56,7 +56,7 @@ public class OutlierParameterValidatorTest {
 
         // Perform validation
         OutlierParameterValidator validator = new OutlierParameterValidator();
-        OutlierParameters result = validator.validateAndCreate(inputFields);
+        OutlierProfilerParameters result = validator.validateAndCreate(inputFields);
 
         // Verify result
         assertNotNull(result);
@@ -117,7 +117,7 @@ public class OutlierParameterValidatorTest {
 
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Input Error"));
-            OutlierParameters result = validator.validateAndCreate(inputFields);
+            OutlierProfilerParameters result = validator.validateAndCreate(inputFields);
             assertNull(result);
         });
     }

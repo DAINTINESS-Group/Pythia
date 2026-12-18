@@ -5,7 +5,7 @@ import java.lang.reflect.Field;
 
 import gr.uoi.cs.pythia.correlations.CorrelationsMethod;
 import gr.uoi.cs.pythia.histogram.generator.HistogramGeneratorType;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import org.apache.commons.lang.reflect.FieldUtils;
 import org.apache.spark.sql.AnalysisException;
 import org.apache.spark.sql.Dataset;
@@ -49,7 +49,7 @@ public class HighlightsResource extends ExternalResource {
         IDatasetProfiler datasetProfiler = new IDatasetProfilerFactory().createDatasetProfiler();
         CorrelationsMethod correlationsMethod = CorrelationsMethod.PEARSON;
         datasetProfiler.declareCorrelationsParameters(correlationsMethod);
-        datasetProfiler.declareHistogramParameters(new HistogramParameters(HistogramGeneratorType.KEEP_NANS,10));
+        datasetProfiler.declareHistogramParameters(new HistogramProfilerParameters(HistogramGeneratorType.KEEP_NANS,10));
         String datasetPath = TestsUtilities.getAbsoluteDatasetPath("cars_100.csv");
         datasetProfiler.registerDataset("cars", datasetPath, schema);
         

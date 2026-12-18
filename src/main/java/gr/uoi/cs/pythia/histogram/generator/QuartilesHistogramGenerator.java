@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.histogram.generator;
 
 import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.DescriptiveStatisticsProfile;
+import gr.uoi.cs.pythia.model.descriptivestatistics.DescriptiveStatisticsProfile;
 import gr.uoi.cs.pythia.model.histogram.Bin;
 import gr.uoi.cs.pythia.model.histogram.Histogram;
 import org.apache.spark.ml.feature.Bucketizer;

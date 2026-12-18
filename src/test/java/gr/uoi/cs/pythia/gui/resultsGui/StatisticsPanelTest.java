@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.gui.resultsGui;
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.DescriptiveStatisticsProfile;
+import gr.uoi.cs.pythia.model.descriptivestatistics.DescriptiveStatisticsProfile;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;

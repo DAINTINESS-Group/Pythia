@@ -5,6 +5,7 @@ import gr.uoi.cs.pythia.clustering.AllClusteringTests;
 import gr.uoi.cs.pythia.correlations.AllCorrelationsTests;
 import gr.uoi.cs.pythia.decisiontree.AllDecisionTreeTests;
 import gr.uoi.cs.pythia.descriptiveStatistics.DescriptiveStatisticsTest;
+import gr.uoi.cs.pythia.engine.DatasetRegistrationTest;
 import gr.uoi.cs.pythia.generalinfo.AllGenInfoTests;
 import gr.uoi.cs.pythia.highlights.AllHighlightsTests;
 import gr.uoi.cs.pythia.histogram.AllHistogramTests;
@@ -25,6 +26,7 @@ import org.junit.runners.Suite.SuiteClasses;
         AllCorrelationsTests.class,
         AllDecisionTreeTests.class,
         AllGenInfoTests.class,
+        DatasetRegistrationTest.class,
         AllHighlightsTests.class,
         AllHistogramTests.class,
         LabelingSystemTests.class,

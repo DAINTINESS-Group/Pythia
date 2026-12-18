@@ -3,7 +3,6 @@ package gr.uoi.cs.pythia.gui.guiButtonPanels;
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.gui.analysisTasksGuiPanels.DatasetWriterGUI;
 import gr.uoi.cs.pythia.gui.analysisTasksGuiPanels.ReportGeneratorGUI;
-import gr.uoi.cs.pythia.gui.guiScores.WindowScores;
 import gr.uoi.cs.pythia.gui.resultsGui.ResultsPanelManager;
 
 import javax.swing.*;
@@ -22,7 +21,10 @@ public class ApplicationNavigationPanel extends JPanel{
     private final CardLayout cardLayout;
     private Component spacingComponent;
     private Component resultsSpacingComponent;
-    public ApplicationNavigationPanel(JPanel cardPanel, CardLayout cardLayout){
+    private final NavigationListener navigation;
+
+    public ApplicationNavigationPanel(JPanel cardPanel, CardLayout cardLayout, NavigationListener navigation) {
+        this.navigation = navigation;
 
         this.cardPanel = cardPanel;
         this.cardLayout = cardLayout;
@@ -33,18 +35,18 @@ public class ApplicationNavigationPanel extends JPanel{
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); // Padding around buttons
 
         JButton registerDatasetButton = createButton("Register Dataset", new Color(40, 167, 69), ()->{
-            DatasetInputPanel datasetFormPanel = new DatasetInputPanel();
-            MainWindow.getMainWindow().showCard(datasetFormPanel, "datasetForm");
+            DatasetInputPanel datasetFormPanel = new DatasetInputPanel(navigation);
+            navigation.showCard(datasetFormPanel, "datasetForm");
         });
 
         JButton writeDataButton = createButton("Write Data", new Color(255, 193, 7),
-                ()->MainWindow.getMainWindow().showCard(new DatasetWriterGUI(cardPanel, cardLayout), "datasetWriterWindow"));
+                ()->navigation.showCard(new DatasetWriterGUI(cardPanel, cardLayout), "datasetWriterWindow"));
         JButton generateReportButton = createButton("Generate Report", new Color(153, 51, 255),
-                ()->MainWindow.getMainWindow().showCard(new ReportGeneratorGUI(cardPanel, cardLayout), "reportGenerator"));
+                ()->navigation.showCard(new ReportGeneratorGUI(cardPanel, cardLayout), "reportGenerator"));
 
         JButton analysisProfileButton = createButton("Analysis Tasks Profile", new Color(0, 123, 255), ()->{ // Blue color
-            analysisPanel = new AnalysisSelectionPanel(cardPanel, cardLayout);
-            MainWindow.getMainWindow().showCard(analysisPanel, "analysisPanel");
+            analysisPanel = new AnalysisSelectionPanel(cardPanel, cardLayout, navigation);
+            navigation.showCard(analysisPanel, "analysisPanel");
 
         });
         add(registerDatasetButton);
@@ -124,7 +126,7 @@ public void setOnShowResultsButton() {
         }
         showResults = createButton("Show Results", new Color(0, 153, 233), () -> {
             ResultsPanelManager resultsPanel = new ResultsPanelManager(analysisPanel.getCheckBoxes(), cardPanel, cardLayout);
-            MainWindow.getMainWindow().showCard(resultsPanel, "resultPanel");
+            navigation.showCard(resultsPanel, "resultPanel");
         });
         add(showResults);
         resultsSpacingComponent = Box.createRigidArea(new Dimension(0, 10));
@@ -145,8 +147,7 @@ public void setOnShowResultsButton() {
                 spacingComponent = null;
             }
             if (AppController.getInstance().getDataset() != null) {
-                editDataType = createButton("EditDataType", new Color(54, 75, 222), () ->
-                        new WindowScores(AppController.getInstance().getDataset(), AppController.getInstance().getScoreCalculatorManager().getScoresPerColumnMap()));
+                editDataType = createButton("EditDataType", new Color(54, 75, 222), navigation::showDataTypeScores);
 
                 add(editDataType);
                 spacingComponent = Box.createRigidArea(new Dimension(0, 10));

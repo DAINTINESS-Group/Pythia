@@ -16,7 +16,7 @@ public class GenInfoResource extends ExternalResource {
     private Dataset<Row> dataset;
     private SparkSession session;
     private String datasetPath;
-    private IBasicInfoCalculator basicInfoCalculator;
+    private GeneralInfoProfilerInterface generalInfoProfiler;
 
 
     @Override
@@ -28,8 +28,8 @@ public class GenInfoResource extends ExternalResource {
     }
 
     private void createBasicInfoSparkManager() {
-        IBasicInfoCalculatorFactory basicInfoCalculatorFactory = new IBasicInfoCalculatorFactory();
-        basicInfoCalculator = basicInfoCalculatorFactory.createBasicInfoCalculator(dataset,datasetPath);
+        GeneralInfoProfilerFactory generalInfoProfilerFactory = new GeneralInfoProfilerFactory();
+        generalInfoProfiler = generalInfoProfilerFactory.createGeneralInfoProfiler(dataset,datasetPath);
     }
 
     private void initializeSparkSession() {
@@ -55,8 +55,8 @@ public class GenInfoResource extends ExternalResource {
     public String getDatasetPath() {
         return datasetPath;
     }
-    public IBasicInfoCalculator getBasicInfoSparkManager() {
-        return basicInfoCalculator;
+    public GeneralInfoProfilerInterface getBasicInfoSparkManager() {
+        return generalInfoProfiler;
     }
 
 

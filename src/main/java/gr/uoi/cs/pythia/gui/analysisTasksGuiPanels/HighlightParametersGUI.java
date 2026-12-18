@@ -2,7 +2,6 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.engine.DatasetProfilerParameters;
 import gr.uoi.cs.pythia.util.HighlightParameters;
 
 import javax.swing.*;
@@ -29,10 +28,10 @@ public class HighlightParametersGUI extends AnalysisParametersGUI<HighlightParam
                     boolean shouldRunRegression = tabsGUI.getAnalysisFlags().get("Regression");
                     boolean shouldRunClustering = tabsGUI.getAnalysisFlags().get("Clustering");
 
-                    DatasetProfilerParameters datasetProfilerParameters = new DatasetProfilerParameters(path, shouldRunDescriptiveStats, shouldRunHistograms, shouldRunAllPairsCorrelations,
-                            shouldRunDecisionTrees, shouldRunDominancePatterns, shouldRunOutlierDetection, shouldRunRegression, shouldRunClustering,p);
-
-                    AppController.getInstance().createDatasetProfileParameters(datasetProfilerParameters);
+                    AppController.getInstance().createDatasetProfileParameters(path,
+                            shouldRunDescriptiveStats, shouldRunHistograms, shouldRunAllPairsCorrelations,
+                            shouldRunDecisionTrees, shouldRunDominancePatterns, shouldRunOutlierDetection,
+                            shouldRunRegression, shouldRunClustering, p);
 
                 },cardPanel,cardLayout);
 

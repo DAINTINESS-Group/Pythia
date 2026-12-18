@@ -1,6 +1,10 @@
 package gr.uoi.cs.pythia.report;
 
-import gr.uoi.cs.pythia.clustering.Cluster;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
+import gr.uoi.cs.pythia.model.patterns.PatternsProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
+
+import gr.uoi.cs.pythia.model.clustering.Cluster;
 import gr.uoi.cs.pythia.model.*;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.dominance.DominanceResult;
@@ -72,13 +76,13 @@ public class MdReportGenerator implements IReportGenerator {
 				content += "# " + currentRegressionId + ". " + this.getTitle(currentProfile) + "\n\n";
 
 			    content += "## Dependent Variable\n";
-			    content += "- " + currentProfile.getDependentVariable().getName() + "\n\n";
+			    content += "- " + currentProfile.getDependentVariable() + "\n\n";
 			    content += "## Independent Variables\n";
 			    if (currentProfile.getIndependentVariables().size() > 0) {
-				    content += "- " + currentProfile.getIndependentVariables().get(0).getName();
+				    content += "- " + currentProfile.getIndependentVariables().get(0);
 
 				    for (int j = 1; j < currentProfile.getIndependentVariables().size(); j++) {
-				        content += ", " + currentProfile.getIndependentVariables().get(j).getName();
+				        content += ", " + currentProfile.getIndependentVariables().get(j);
 				    }
 				}
 			    content += "\n\n";
@@ -196,18 +200,18 @@ public class MdReportGenerator implements IReportGenerator {
 	    				profile.getType() == RegressionType.AUTOMATED) {
 	        for (int i = 0; i < profile.getIndependentVariables().size(); i++) {
 	            independentPart += " + " + profile.getSlopes().get(i) +
-	                    "\\*" + profile.getIndependentVariables().get(i).getName();
+	                    "\\*" + profile.getIndependentVariables().get(i);
 	        }
 	    } else if (profile.getType() == RegressionType.POLYNOMIAL) {
 	        for (int i = 0; i < profile.getSlopes().size(); i++) {
-	            String variable = profile.getIndependentVariables().get(0).getName();
+	            String variable = profile.getIndependentVariables().get(0);
 	            String power = String.valueOf(i + 1);
 	            independentPart += " + " + profile.getSlopes().get(i) +
 	                    "\\*" + variable + "<sup>" + power + "</sup>";
 	        }
 	    }
 
-	    return profile.getDependentVariable().getName() + " = " +
+	    return profile.getDependentVariable() + " = " +
 	    profile.getIntercept() + independentPart;
 	}
 	
@@ -219,7 +223,7 @@ public class MdReportGenerator implements IReportGenerator {
 		    
 		    // Populate the table with data
 		    for (int i = 0; i < profile.getIndependentVariables().size(); i++) {
-		        content += "| " + profile.getIndependentVariables().get(i).getName() + " | ";
+		        content += "| " + profile.getIndependentVariables().get(i) + " | ";
 		        content += profile.getSlopes().get(i) + " | ";
 		        content += profile.getCorrelations().get(i) + " | ";
 		        content += profile.getpValues().get(i) + " |\n";
@@ -231,7 +235,7 @@ public class MdReportGenerator implements IReportGenerator {
 		    
 		    // Populate the table with data
 		    for (int i = 0; i < profile.getIndependentVariables().size(); i++) {
-		        content += "| " + profile.getIndependentVariables().get(i).getName() + " | ";
+		        content += "| " + profile.getIndependentVariables().get(i) + " | ";
 		        content += profile.getCorrelations().get(i) + " | ";
 		        content += profile.getpValues().get(i) + " |\n";
 		    }

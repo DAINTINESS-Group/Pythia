@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
-import gr.uoi.cs.pythia.regression.RegressionParameters;
+import gr.uoi.cs.pythia.regression.RegressionProfilerParameters;
 import gr.uoi.cs.pythia.regression.RegressionRequest;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -116,7 +116,7 @@ public class RegressionGUI extends AnalysisParametersGUI<RegressionRequest>{
         }
 
 
-        RegressionParameters params = new RegressionParameters(independentVars, dependentVar, type, precision);
+        RegressionProfilerParameters params = new RegressionProfilerParameters(independentVars, dependentVar, type, precision);
         regressionRequest.addRegression(params);  // Add the regression
 
         // Clear input fields
@@ -143,7 +143,7 @@ public class RegressionGUI extends AnalysisParametersGUI<RegressionRequest>{
         if(regressionRequest.getRegressionParameters().isEmpty()){
             sb.append("No regressions added yet.");
         } else {
-            for(RegressionParameters params : regressionRequest.getRegressionParameters()){
+            for(RegressionProfilerParameters params : regressionRequest.getRegressionParameters()){
                 sb.append("Dependent Variable: ").append(params.getDependentVariable()).append("\n");
                 sb.append("Independent Variables: ").append(params.getIndependentVariables()).append("\n");
                 sb.append("Regression Type: ").append(params.getType()).append("\n");

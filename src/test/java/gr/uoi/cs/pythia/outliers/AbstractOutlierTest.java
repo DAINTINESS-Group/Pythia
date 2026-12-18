@@ -2,7 +2,7 @@ package gr.uoi.cs.pythia.outliers;
 
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.OutlierProfile;
+import gr.uoi.cs.pythia.model.outlier.OutlierProfile;
 import gr.uoi.cs.pythia.model.outlier.OutlierResult;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -14,7 +14,7 @@ import java.util.List;
 import static org.junit.Assert.assertEquals;
 public abstract class AbstractOutlierTest {
 
-    protected abstract void identifyOutliers(Dataset<Row> dataset, DatasetProfile datasetProfile);
+    protected abstract void computeProfile(Dataset<Row> dataset, DatasetProfile datasetProfile);
     protected abstract List<OutlierResult> createExpectedOutlierResults();
 
     // Todo:
@@ -28,7 +28,7 @@ public abstract class AbstractOutlierTest {
         Dataset<Row> dataset = AllOutlierTests.outlierResource.getDataset();
         DatasetProfile datasetProfile = AllOutlierTests.outlierResource.getDatasetProfile();
         List<OutlierResult> expected = createExpectedOutlierResults();
-        identifyOutliers(dataset, datasetProfile);
+        computeProfile(dataset, datasetProfile);
         List<OutlierResult> actual = getOutlierResults(datasetProfile);
 
         assertOutlierResults(expected, actual);

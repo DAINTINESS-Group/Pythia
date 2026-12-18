@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.decisiontree.generator;
 
 import gr.uoi.cs.pythia.decisiontree.dataprepararion.DecisionTreeDataProcessor;
-import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeParams;
+import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeProfilerParameters;
 import gr.uoi.cs.pythia.decisiontree.dataprepararion.AttributesFinder;
 import gr.uoi.cs.pythia.decisiontree.dataprepararion.DecisionTreePathsFinder;
 import gr.uoi.cs.pythia.model.decisiontree.DecisionTree;
@@ -19,13 +19,13 @@ import java.util.List;
 public class DecisionTreeGenerator implements IDecisionTreeGenerator {
 
     private final Dataset<Row> dataset;
-    private final DecisionTreeParams decisionTreeParams;
+    private final DecisionTreeProfilerParameters decisionTreeParams;
     private AttributesFinder attributesFinder;
     private DecisionTreeDataProcessor decisionTreeDataProcessor;
     private DecisionTreeClassificationModel model;
     private double accuracy;
 
-    public DecisionTreeGenerator(DecisionTreeParams decisionTreeParams, Dataset<Row> dataset) {
+    public DecisionTreeGenerator(DecisionTreeProfilerParameters decisionTreeParams, Dataset<Row> dataset) {
         this.decisionTreeParams = decisionTreeParams;
         this.dataset = dataset;
     }

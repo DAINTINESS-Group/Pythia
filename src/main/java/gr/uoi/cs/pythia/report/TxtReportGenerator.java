@@ -1,10 +1,10 @@
 package gr.uoi.cs.pythia.report;
 
-import gr.uoi.cs.pythia.clustering.Cluster;
-import gr.uoi.cs.pythia.model.ClusteringProfile;
+import gr.uoi.cs.pythia.model.clustering.Cluster;
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.model.PatternsProfile;
-import gr.uoi.cs.pythia.model.RegressionProfile;
+import gr.uoi.cs.pythia.model.patterns.PatternsProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.dominance.DominanceResult;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
@@ -65,12 +65,12 @@ public class TxtReportGenerator implements IReportGenerator {
 				RegressionProfile currentProfile = datasetProfile.getRegressionProfiles().get(i);
 				int currentRegressionId = i+1;
 				content += currentRegressionId + ". " + this.getTitle(currentProfile) + "\n\n";
-				content += "Dependent Variable: " + currentProfile.getDependentVariable().getName() + "\n";
+				content += "Dependent Variable: " + currentProfile.getDependentVariable() + "\n";
 				if (currentProfile.getIndependentVariables().size() > 0) {
-				    content += "Independent Variables: " + currentProfile.getIndependentVariables().get(0).getName();
+				    content += "Independent Variables: " + currentProfile.getIndependentVariables().get(0);
 
 				    for (int j = 1; j < currentProfile.getIndependentVariables().size(); j++) {
-				        content += ", " + currentProfile.getIndependentVariables().get(j).getName();
+				        content += ", " + currentProfile.getIndependentVariables().get(j);
 				    }
 				}
 				content += "\n\n\n-> Results\n\n" + "-Information about Independent Variables\n";
@@ -194,16 +194,16 @@ public class TxtReportGenerator implements IReportGenerator {
 		if(profile.getType() == RegressionType.LINEAR ||
 				profile.getType() == RegressionType.MULTIPLE_LINEAR || profile.getType() == RegressionType.AUTOMATED) {
 			for(int i=0; i<profile.getIndependentVariables().size();i++) {
-				independentPart += " + " + profile.getSlopes().get(i) + "*" + profile.getIndependentVariables().get(i).getName();
+				independentPart += " + " + profile.getSlopes().get(i) + "*" + profile.getIndependentVariables().get(i);
 			}
 		}
 		else if(profile.getType() == RegressionType.POLYNOMIAL) {
 			for(int i=0; i<profile.getSlopes().size();i++) {
 				independentPart += " + " + profile.getSlopes().get(i) +
-						"*" + profile.getIndependentVariables().get(0).getName() + "^(" + (i+1) + ")";
+						"*" + profile.getIndependentVariables().get(0) + "^(" + (i+1) + ")";
 			}
 		}
-		return profile.getDependentVariable().getName() + " = " + profile.getIntercept() + independentPart;
+		return profile.getDependentVariable() + " = " + profile.getIntercept() + independentPart;
 	}
 	
 	private String getTable(RegressionProfile profile) {
@@ -212,7 +212,7 @@ public class TxtReportGenerator implements IReportGenerator {
 			content += "Column	|	Slope	|	Correlation	|	p-value (Null hypothesis for p-value of each column X -> Dependent variable and X are not correlated)\n";
 			content += "-------------------------------------------------\n";
 			for(int i=0; i<profile.getIndependentVariables().size(); i++) {
-				content += profile.getIndependentVariables().get(i).getName() + "	|	";
+				content += profile.getIndependentVariables().get(i) + "	|	";
 				content += profile.getSlopes().get(i) + "	|	";
 				content += profile.getCorrelations().get(i) + "	|	";
 				content += profile.getpValues().get(i) + "\n";
@@ -222,7 +222,7 @@ public class TxtReportGenerator implements IReportGenerator {
 			content += "Column	|	Correlation	|	p-value (Null hypothesis for p-value of each column X -> Dependent variable and X are not correlated)\n";
 			content += "-------------------------------------------------\n";
 			for(int i=0; i<profile.getIndependentVariables().size(); i++) {
-				content += profile.getIndependentVariables().get(i).getName() + "	|	";
+				content += profile.getIndependentVariables().get(i) + "	|	";
 				content += profile.getCorrelations().get(i) + "	|	";
 				content += profile.getpValues().get(i) + "\n";
 			}

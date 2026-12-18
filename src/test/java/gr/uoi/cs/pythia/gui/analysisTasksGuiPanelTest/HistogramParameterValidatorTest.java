@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanelTest;
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.gui.analysisTasksGuiPanels.HistogramParameterValidator;
 import gr.uoi.cs.pythia.histogram.generator.HistogramGeneratorType;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -91,7 +91,7 @@ public class HistogramParameterValidatorTest {
 
     /**
      * Tests the validation and creation of histogram parameters with valid inputs.
-     * Ensures that the validator correctly creates a HistogramParameters object.
+     * Ensures that the validator correctly creates a HistogramProfilerParameters object.
      */
     @Test
     public void testValidateAndCreate_ValidInputs() {
@@ -106,9 +106,9 @@ public class HistogramParameterValidatorTest {
         inputFields.put("Number of Bins", numberOfBinsField);
 
         // Call the validateAndCreate method
-        HistogramParameters parameters = validator.validateAndCreate(inputFields);
+        HistogramProfilerParameters parameters = validator.validateAndCreate(inputFields);
 
-        // Verify that the HistogramParameters object was created correctly
+        // Verify that the HistogramProfilerParameters object was created correctly
         assertNotNull(parameters);
         assertEquals(HistogramGeneratorType.KEEP_NANS, parameters.getType());
         assertEquals(10, parameters.getNumberOfBins());
@@ -135,7 +135,7 @@ public class HistogramParameterValidatorTest {
 
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Input Error"));
-            HistogramParameters parameters = validator.validateAndCreate(inputFields);
+            HistogramProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);
         });
     }
@@ -161,7 +161,7 @@ public class HistogramParameterValidatorTest {
 
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Input Error"));
-            HistogramParameters parameters = validator.validateAndCreate(inputFields);
+            HistogramProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);
         });
     }

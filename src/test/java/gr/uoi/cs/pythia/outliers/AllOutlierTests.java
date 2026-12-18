@@ -6,8 +6,8 @@ import org.junit.runners.Suite;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
-        ZScoreOutlierAlgoTests.class,
-        NormalizedScoreOutlierAlgoTests.class
+        ZScoreOutlierProfilerTests.class,
+        NormalizedScoreOutlierProfilerTests.class
 })
 
 public class AllOutlierTests {

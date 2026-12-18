@@ -1,5 +1,9 @@
 package gr.uoi.cs.pythia.model;
 
+import gr.uoi.cs.pythia.model.clustering.ClusteringProfile;
+import gr.uoi.cs.pythia.model.patterns.PatternsProfile;
+import gr.uoi.cs.pythia.model.regression.RegressionProfile;
+
 import gr.uoi.cs.pythia.model.highlights.HighlightsProfile;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;

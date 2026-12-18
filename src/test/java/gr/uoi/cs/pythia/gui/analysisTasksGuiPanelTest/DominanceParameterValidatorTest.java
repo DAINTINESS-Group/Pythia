@@ -4,7 +4,7 @@ import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.gui.analysisTasksGuiPanels.DominanceParameterValidator;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.patterns.dominance.DominanceColumnSelectionMode;
-import gr.uoi.cs.pythia.patterns.dominance.DominanceParameters;
+import gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerParameters;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 import org.apache.spark.sql.RowFactory;
@@ -90,8 +90,8 @@ public class DominanceParameterValidatorTest {
     }
 
     /**
-     * Test the validation and creation of DominanceParameters with valid inputs.
-     * It verifies that the DominanceParameters are correctly created with the expected values.
+     * Test the validation and creation of DominanceProfilerParameters with valid inputs.
+     * It verifies that the DominanceProfilerParameters are correctly created with the expected values.
      */
     @Test
     public void testValidateAndCreate_ValidInputs() {
@@ -106,7 +106,7 @@ public class DominanceParameterValidatorTest {
         inputFields.put("Measurement Columns", measurementColumnsField);
         inputFields.put("Coordinate Columns", coordinateColumnsField);
 
-        DominanceParameters parameters = validator.validateAndCreate(inputFields);
+        DominanceProfilerParameters parameters = validator.validateAndCreate(inputFields);
 
         // Verify that the parameters are correctly set
         assertNotNull(parameters);
@@ -116,7 +116,7 @@ public class DominanceParameterValidatorTest {
     }
 
     /**
-     * Test the validation and creation of DominanceParameters when measurement columns are empty.
+     * Test the validation and creation of DominanceProfilerParameters when measurement columns are empty.
      * It verifies that the parameters are not created and null is returned.
      */
     @Test
@@ -134,13 +134,13 @@ public class DominanceParameterValidatorTest {
 
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Input Error"));
-            DominanceParameters parameters = validator.validateAndCreate(inputFields);
+            DominanceProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);  // Verify that parameters are null due to invalid input
         });
     }
 
     /**
-     * Test the validation and creation of DominanceParameters when coordinate columns are empty.
+     * Test the validation and creation of DominanceProfilerParameters when coordinate columns are empty.
      * It verifies that the parameters are not created and null is returned.
      */
     @Test
@@ -158,13 +158,13 @@ public class DominanceParameterValidatorTest {
 
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Input Error"));
-            DominanceParameters parameters = validator.validateAndCreate(inputFields);
+            DominanceProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);  // Verify that parameters are null due to invalid input
         });
     }
 
     /**
-     * Test the validation and creation of DominanceParameters when measurement columns are invalid.
+     * Test the validation and creation of DominanceProfilerParameters when measurement columns are invalid.
      * It verifies that the parameters are not created and null is returned.
      */
     @Test
@@ -182,13 +182,13 @@ public class DominanceParameterValidatorTest {
 
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Input Error"));
-            DominanceParameters parameters = validator.validateAndCreate(inputFields);
+            DominanceProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);  // Verify that parameters are null due to invalid input
         });
     }
 
     /**
-     * Test the validation and creation of DominanceParameters when coordinate columns are invalid.
+     * Test the validation and creation of DominanceProfilerParameters when coordinate columns are invalid.
      * It verifies that the parameters are not created and null is returned.
      */
     @Test
@@ -206,7 +206,7 @@ public class DominanceParameterValidatorTest {
 
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Input Error"));
-            DominanceParameters parameters = validator.validateAndCreate(inputFields);
+            DominanceProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);  // Verify that parameters are null due to invalid input
         });
     }

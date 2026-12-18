@@ -1,5 +1,10 @@
 package gr.uoi.cs.pythia.model;
 
+import gr.uoi.cs.pythia.model.cardinalities.CardinalitiesProfile;
+import gr.uoi.cs.pythia.model.correlations.CorrelationsProfile;
+import gr.uoi.cs.pythia.model.descriptivestatistics.DescriptiveStatisticsProfile;
+import gr.uoi.cs.pythia.model.outlier.OutlierProfile;
+
 import gr.uoi.cs.pythia.model.histogram.Histogram;
 
 public class Column {
