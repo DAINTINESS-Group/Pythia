@@ -5,8 +5,8 @@ import java.io.IOException;
 
 import gr.uoi.cs.pythia.correlations.CorrelationsMethod;
 import gr.uoi.cs.pythia.histogram.generator.HistogramGeneratorType;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
-import gr.uoi.cs.pythia.regression.RegressionParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
+import gr.uoi.cs.pythia.regression.RegressionProfilerParameters;
 import gr.uoi.cs.pythia.regression.RegressionRequest;
 import org.apache.spark.sql.AnalysisException;
 import org.apache.spark.sql.types.DataTypes;
@@ -45,11 +45,11 @@ public class DataScienceSalariesMain {
 
     datasetProfiler.declareOutlierParameters(OutlierType.Z_SCORE,3.0);
     RegressionRequest regressionRequest = new RegressionRequest();
-    regressionRequest.addRegression(new RegressionParameters(
+    regressionRequest.addRegression(new RegressionProfilerParameters(
     		null, "salary_in_usd", RegressionType.AUTOMATED, 0.05));
     datasetProfiler.declareRegressionRequest(regressionRequest); //Missing !
 
-    datasetProfiler.declareHistogramParameters(new HistogramParameters(HistogramGeneratorType.KEEP_NANS,10));
+    datasetProfiler.declareHistogramParameters(new HistogramProfilerParameters(HistogramGeneratorType.KEEP_NANS,10));
     datasetProfiler.declareCorrelationsParameters(CorrelationsMethod.PEARSON);
 
 

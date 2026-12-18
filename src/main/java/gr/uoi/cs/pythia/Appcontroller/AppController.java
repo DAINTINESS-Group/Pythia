@@ -1,17 +1,17 @@
 package gr.uoi.cs.pythia.Appcontroller;
 
-import gr.uoi.cs.pythia.clustering.ClusteringParameters;
-import gr.uoi.cs.pythia.correlations.CorrelationsParameters;
+import gr.uoi.cs.pythia.clustering.ClusteringProfilerParameters;
+import gr.uoi.cs.pythia.correlations.CorrelationProfilerParameters;
 import gr.uoi.cs.pythia.datatypeIdentifier.ScoreCalculatorManager;
 import gr.uoi.cs.pythia.engine.DatasetProfiler;
 import gr.uoi.cs.pythia.engine.DatasetProfilerParameters;
 import gr.uoi.cs.pythia.engine.IDatasetProfiler;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import gr.uoi.cs.pythia.labeling.RuleSet;
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
-import gr.uoi.cs.pythia.outliers.OutlierParameters;
-import gr.uoi.cs.pythia.patterns.dominance.DominanceParameters;
+import gr.uoi.cs.pythia.outliers.OutlierProfilerParameters;
+import gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerParameters;
 import gr.uoi.cs.pythia.regression.RegressionRequest;
 import gr.uoi.cs.pythia.report.ReportParameters;
 import gr.uoi.cs.pythia.writer.DatasetWriterParameters;
@@ -219,9 +219,9 @@ public class AppController{
         profiler.computeLabeledColumn(ruleSet);
     }
 
-    public void declareDominanceParameters(DominanceParameters dominanceParameters){
-        // Check if DominanceParameters is null
-        Objects.requireNonNull(dominanceParameters, "DominanceParameters cannot be null");
+    public void declareDominanceParameters(DominanceProfilerParameters dominanceParameters){
+        // Check if DominanceProfilerParameters is null
+        Objects.requireNonNull(dominanceParameters, "DominanceProfilerParameters cannot be null");
         // Check if column selection mode is null
         Objects.requireNonNull(dominanceParameters.getColumnSelectionMode(), "Column selection mode cannot be null");
         // Check if dataset profile is null
@@ -273,9 +273,9 @@ public class AppController{
     }
 
 
-    public void declareClusteringParameters(ClusteringParameters clusteringParameters){
-        // Check if ClusteringParameters is null
-        Objects.requireNonNull(clusteringParameters, "ClusteringParameters cannot be null");
+    public void declareClusteringParameters(ClusteringProfilerParameters clusteringParameters){
+        // Check if ClusteringProfilerParameters is null
+        Objects.requireNonNull(clusteringParameters, "ClusteringProfilerParameters cannot be null");
 
         // Check if dataset profile is null
         if(datasetProfile==null){
@@ -290,7 +290,7 @@ public class AppController{
         );
     }
 
-    public void declareCorrelationsParameters(CorrelationsParameters correlationsParameters){
+    public void declareCorrelationsParameters(CorrelationProfilerParameters correlationsParameters){
         profiler.declareCorrelationsParameters(correlationsParameters.method);
     }
 
@@ -302,11 +302,11 @@ public class AppController{
         }
     }
 
-    public void declareHistogramParameters(HistogramParameters histogramParameters){
+    public void declareHistogramParameters(HistogramProfilerParameters histogramParameters){
         profiler.declareHistogramParameters(histogramParameters);
     }
 
-    public void declareOutlierParameters(OutlierParameters outlierParameters){
+    public void declareOutlierParameters(OutlierProfilerParameters outlierParameters){
         profiler.declareOutlierParameters(outlierParameters.type, outlierParameters.threshold);
     }
 

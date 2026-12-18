@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.decisiontree;
 import gr.uoi.cs.pythia.testshelpers.TestsUtilities;
 import gr.uoi.cs.pythia.testshelpers.TestsDatasetSchemas;
 import gr.uoi.cs.pythia.decisiontree.generator.DecisionTreeGeneratorFactory;
-import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeParams;
+import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeProfilerParameters;
 import gr.uoi.cs.pythia.engine.IDatasetProfiler;
 import gr.uoi.cs.pythia.engine.IDatasetProfilerFactory;
 import gr.uoi.cs.pythia.labeling.LabelingSystemConstants;
@@ -60,7 +60,7 @@ public class DecisionTreeResource extends ExternalResource {
     }
 
     public DecisionTree getDecisionTree(List<String> selectedFeatures) {
-        DecisionTreeParams decisionTreeParams = new DecisionTreeParams
+        DecisionTreeProfilerParameters decisionTreeParams = new DecisionTreeProfilerParameters
                 .Builder(ruleSet.getNewColumnName(), getTargetColumns())
                 .selectedFeatures(selectedFeatures)
                 .trainingToTestDataSplitRatio(new double[]{1, 0})

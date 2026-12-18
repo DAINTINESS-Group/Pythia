@@ -9,9 +9,9 @@ import org.junit.runners.Suite.SuiteClasses;
 
 @RunWith(Suite.class)
 @SuiteClasses({ 
-	KmeansClusteringPerformerTests.class,
-	GraphBasedClusteringPerformerTests.class,
-	DivisiveClusteringPerformerTests.class
+	KmeansClusteringProfilerTests.class,
+	GraphBasedClusteringProfilerTests.class,
+	DivisiveClusteringProfilerTests.class
 })
 public class AllClusteringTests {
 	

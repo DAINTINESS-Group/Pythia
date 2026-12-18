@@ -2,12 +2,12 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.clustering.ClusteringParameters;
+import gr.uoi.cs.pythia.clustering.ClusteringProfilerParameters;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class ClusteringGUI extends AnalysisParametersGUI<ClusteringParameters> {
+public class ClusteringGUI extends AnalysisParametersGUI<ClusteringProfilerParameters> {
 
 
 	/**

@@ -19,8 +19,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </class>  
-  <interface id="3" language="java" name="gr.uoi.cs.pythia.clustering.IClusteringPerformer" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/clustering/IClusteringPerformer.java" binary="false" 
+  <interface id="3" language="java" name="gr.uoi.cs.pythia.clustering.ClusteringProfilerInterface" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/clustering/ClusteringProfilerInterface.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="324" y="146"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
@@ -29,8 +29,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </interface>  
-  <interface id="4" language="java" name="gr.uoi.cs.pythia.correlations.ICorrelationsCalculator" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/correlations/ICorrelationsCalculator.java" binary="false" 
+  <interface id="4" language="java" name="gr.uoi.cs.pythia.correlations.CorrelationProfilerInterface" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/correlations/CorrelationProfilerInterface.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="288" y="428"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
@@ -39,9 +39,9 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </interface>  
-  <interface id="5" language="java" name="gr.uoi.cs.pythia.descriptivestatistics.IDescriptiveStatisticsCalculator" 
+  <interface id="5" language="java" name="gr.uoi.cs.pythia.descriptivestatistics.DescriptiveStatisticsProfilerInterface"
     project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/descriptivestatistics/IDescriptiveStatisticsCalculator.java" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/descriptivestatistics/DescriptiveStatisticsProfilerInterface.java"
     binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="1982" y="260"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
@@ -50,8 +50,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </interface>  
-  <interface id="6" language="java" name="gr.uoi.cs.pythia.regression.IRegressionPerformer" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/regression/IRegressionPerformer.java" binary="false" 
+  <interface id="6" language="java" name="gr.uoi.cs.pythia.regression.RegressionProfilerInterface" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/regression/RegressionProfilerInterface.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="260" y="622"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
@@ -87,8 +87,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </class>  
-  <interface id="10" language="java" name="gr.uoi.cs.pythia.patterns.dominance.IDominanceAlgo" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance/IDominanceAlgo.java" binary="false" 
+  <interface id="10" language="java" name="gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerInterface" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance/DominanceProfilerInterface.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="2050" y="1176"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
@@ -97,8 +97,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </interface>  
-  <class id="11" language="java" name="gr.uoi.cs.pythia.decisiontree.DecisionTreeManager" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/decisiontree/DecisionTreeManager.java" binary="false" 
+  <class id="11" language="java" name="gr.uoi.cs.pythia.decisiontree.DecisionTreeProfiler" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/decisiontree/DecisionTreeProfiler.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="362" y="938"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
@@ -143,7 +143,7 @@
   </realization>  
   <association id="19">    
     <end type="SOURCE" refId="9" navigable="false">      
-      <attribute id="20" name="dominanceAlgo">        
+      <attribute id="20" name="dominanceProfiler">
         <position height="0" width="0" x="-98" y="-92"/>      
       </attribute>      
       <multiplicity id="21" minimum="0" maximum="1">        

@@ -14,7 +14,7 @@ import java.util.List;
 import static org.junit.Assert.assertEquals;
 public abstract class AbstractOutlierTest {
 
-    protected abstract void identifyOutliers(Dataset<Row> dataset, DatasetProfile datasetProfile);
+    protected abstract void computeProfile(Dataset<Row> dataset, DatasetProfile datasetProfile);
     protected abstract List<OutlierResult> createExpectedOutlierResults();
 
     // Todo:
@@ -28,7 +28,7 @@ public abstract class AbstractOutlierTest {
         Dataset<Row> dataset = AllOutlierTests.outlierResource.getDataset();
         DatasetProfile datasetProfile = AllOutlierTests.outlierResource.getDatasetProfile();
         List<OutlierResult> expected = createExpectedOutlierResults();
-        identifyOutliers(dataset, datasetProfile);
+        computeProfile(dataset, datasetProfile);
         List<OutlierResult> actual = getOutlierResults(datasetProfile);
 
         assertOutlierResults(expected, actual);

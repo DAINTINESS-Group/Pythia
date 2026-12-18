@@ -38,7 +38,7 @@ public class DominanceColumnSelector {
           DataTypes.DateType.toString()
   };
 
-  public DominanceColumnSelector(DominanceParameters dominanceParameters) {
+  public DominanceColumnSelector(DominanceProfilerParameters dominanceParameters) {
     this.measurementColumns = new ArrayList<>();
     this.coordinateColumns = new ArrayList<>();
     this.userSpecifiedMeasurementColumns = new ArrayList<>();
@@ -103,7 +103,7 @@ public class DominanceColumnSelector {
   // TODO 1: can we improve measurement columns selection algorithm?
   //  The algorithm currently prunes the columns that are highly correlated
   //  unless they are explicitly declared for dominance identification by the user
-  //  in the input DominanceParameters.
+  //  in the input DominanceProfilerParameters.
   // TODO 2: report on pruned columns - currently no information is kept about columns
   //  that are skipped due to the fact that they are highly correlated.
   private void selectInterestingMeasurementColumns(DatasetProfile datasetProfile) {
@@ -128,7 +128,7 @@ public class DominanceColumnSelector {
   //  The algorithm currently prunes the columns with more distinct values
   //  than the defined threshold allows, and the columns with a single distinct value,
   //  unless they are explicitly declared for dominance identification by the user
-  //  in the input DominanceParameters.
+  //  in the input DominanceProfilerParameters.
   private void selectInterestingCoordinateColumns(DatasetProfile datasetProfile,
       Dataset<Row> dataset) {
     for (Column column : datasetProfile.getColumns()) {

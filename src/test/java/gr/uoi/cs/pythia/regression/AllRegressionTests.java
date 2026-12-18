@@ -8,10 +8,10 @@ import org.junit.runners.Suite.SuiteClasses;
 
 @RunWith(Suite.class)
 @SuiteClasses({ 
-	LinearRegressionPerformerTests.class,
-	MultipleLinearRegressionPerformerTests.class,
-	AutomatedRegressionPerformerTests.class,
-	PolynomialRegressionPerformerTests.class
+	LinearRegressionProfilerTests.class,
+	MultipleLinearRegressionProfilerTests.class,
+	AutomatedRegressionProfilerTests.class,
+	PolynomialRegressionProfilerTests.class
 })
 public class AllRegressionTests {
 	

@@ -2,12 +2,12 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class HistogramGUI extends AnalysisParametersGUI<HistogramParameters> {
+public class HistogramGUI extends AnalysisParametersGUI<HistogramProfilerParameters> {
 
 	/**
 	 * 

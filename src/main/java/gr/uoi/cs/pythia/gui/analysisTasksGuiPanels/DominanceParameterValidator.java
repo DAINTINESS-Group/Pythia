@@ -2,7 +2,7 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.patterns.dominance.DominanceColumnSelectionMode;
-import gr.uoi.cs.pythia.patterns.dominance.DominanceParameters;
+import gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerParameters;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 
@@ -10,9 +10,9 @@ import javax.swing.*;
 import java.util.Arrays;
 import java.util.Map;
 
-public class DominanceParameterValidator implements ParameterValidator<DominanceParameters> {
+public class DominanceParameterValidator implements ParameterValidator<DominanceProfilerParameters> {
     @Override
-    public DominanceParameters validateAndCreate(Map<String, JComponent> inputFields) {
+    public DominanceProfilerParameters validateAndCreate(Map<String, JComponent> inputFields) {
         DominanceColumnSelectionMode mode = (DominanceColumnSelectionMode) ((JComboBox<?>) inputFields.get("Selection Mode")).getSelectedItem();
         String measurementColumnsStr = ((JTextField) inputFields.get("Measurement Columns")).getText();
         String coordinateColumnsStr = ((JTextField) inputFields.get("Coordinate Columns")).getText();
@@ -23,7 +23,7 @@ public class DominanceParameterValidator implements ParameterValidator<Dominance
         if (measurementColumns == null || coordinateColumns == null) {
             return null; // Stop processing if there's an error in validation
         }
-        return new DominanceParameters(mode, measurementColumns, coordinateColumns);
+        return new DominanceProfilerParameters(mode, measurementColumns, coordinateColumns);
     }
 
     private String[] parseAndValidateColumns(String columnsStr, String columnName) {

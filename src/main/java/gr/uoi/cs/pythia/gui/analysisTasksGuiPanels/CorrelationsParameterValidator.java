@@ -2,16 +2,16 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanels;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.correlations.CorrelationsMethod;
-import gr.uoi.cs.pythia.correlations.CorrelationsParameters;
+import gr.uoi.cs.pythia.correlations.CorrelationProfilerParameters;
 
 import javax.swing.*;
 import java.util.HashMap;
 import java.util.Map;
 
 
-public class CorrelationsParameterValidator implements ParameterValidator<CorrelationsParameters> {
+public class CorrelationsParameterValidator implements ParameterValidator<CorrelationProfilerParameters> {
     @Override
-    public CorrelationsParameters validateAndCreate(Map<String, JComponent> inputFields) {
+    public CorrelationProfilerParameters validateAndCreate(Map<String, JComponent> inputFields) {
         String method = (String) ((JComboBox<?>) inputFields.get("Correlation Method")).getSelectedItem();
         Map<String, CorrelationsMethod> map = new HashMap<>();
         map.put("PEARSON", CorrelationsMethod.PEARSON);
@@ -26,6 +26,6 @@ public class CorrelationsParameterValidator implements ParameterValidator<Correl
             return null;
         }
 
-        return new CorrelationsParameters(correlationsMethod);
+        return new CorrelationProfilerParameters(correlationsMethod);
     }
 }

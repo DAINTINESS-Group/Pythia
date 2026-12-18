@@ -1,0 +1,10 @@
+package gr.uoi.cs.pythia.correlations;
+
+import gr.uoi.cs.pythia.model.DatasetProfile;
+import org.apache.spark.sql.Dataset;
+import org.apache.spark.sql.Row;
+
+public interface CorrelationProfilerInterface {
+
+  void computeProfile(Dataset<Row> dataset, DatasetProfile datasetProfile);
+}

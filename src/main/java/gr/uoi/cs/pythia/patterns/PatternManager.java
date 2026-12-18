@@ -13,17 +13,17 @@ import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.dominance.DominanceResult;
 
 
-import static gr.uoi.cs.pythia.patterns.dominance.DominanceAlgoFactory.DominanceAlgoVersion.V02_HIGH_AND_LOW;
+import static gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerFactory.DominanceProfilerVersion.V02_HIGH_AND_LOW;
 
 public class PatternManager implements IPatternManager {
 
     private final Logger logger = Logger.getLogger(PatternManager.class);
     private final Dataset<Row> dataset;
     private final DatasetProfile datasetProfile;
-    private final DominanceParameters dominanceParameters;
+    private final DominanceProfilerParameters dominanceParameters;
     //private final OutlierType outlierType;
-    private final IDominanceAlgo dominanceAlgo;
-   // private final IOutlierAlgo outlierAlgo;
+    private final DominanceProfilerInterface dominanceProfiler;
+   // private final OutlierProfilerInterface outlierProfiler;
 
     private final List<DominanceResult> highDominanceResults;
     private final List<DominanceResult> lowDominanceResults;
@@ -31,18 +31,18 @@ public class PatternManager implements IPatternManager {
     public PatternManager(
             Dataset<Row> dataset,
             DatasetProfile datasetProfile,
-            DominanceParameters dominanceParameters/*,
+            DominanceProfilerParameters dominanceParameters/*,
             OutlierType outlierType,
             double outlierThreshold*/) {
         this.dataset = dataset;
         this.datasetProfile = datasetProfile;
         this.dominanceParameters = dominanceParameters;
         //this.outlierType = outlierType;
-        //outlierAlgo = new OutlierAlgoFactory().createOutlierAlgo(outlierType, outlierThreshold);
+        //outlierProfiler = new OutlierProfilerFactory().createOutlierProfiler(outlierType, outlierThreshold);
 
         // Default to the latest optimized dominance algo version
-        DominanceAlgoFactory factory = new DominanceAlgoFactory();
-        dominanceAlgo = factory.generateDominanceAlgo(V02_HIGH_AND_LOW, dataset);
+        DominanceProfilerFactory factory = new DominanceProfilerFactory();
+        dominanceProfiler = factory.generateDominanceProfiler(V02_HIGH_AND_LOW, dataset);
 
         // Initialize lists of result objects
         highDominanceResults = new ArrayList<>();
@@ -52,11 +52,11 @@ public class PatternManager implements IPatternManager {
     /*
     @Override
     public void identifyOutliers() {
-        List<OutlierResult> outlierResults = outlierAlgo.identifyOutliers(dataset, datasetProfile);
+        List<OutlierResult> outlierResults = outlierProfiler.computeProfile(dataset, datasetProfile);
 
         datasetProfile.getPatternsProfile().setOutlierResults(outlierResults);
 
-        datasetProfile.getPatternsProfile().setOutlierType(outlierAlgo.getOutlierType().replace("_", " "));
+        datasetProfile.getPatternsProfile().setOutlierType(outlierProfiler.getOutlierType().replace("_", " "));
 
         logger.info(String.format(
                 "Identified outliers using the \"%s\" outlier type for dataset: '%s'",
@@ -98,7 +98,7 @@ public class PatternManager implements IPatternManager {
         for (String measurement : measurements) {
             for (String xCoordinate : coordinates) {
                 Map<String, DominanceResult> results;
-                results = dominanceAlgo.identifySingleCoordinateDominance(measurement, xCoordinate);
+                results = dominanceProfiler.computeProfile(measurement, xCoordinate);
                 highDominanceResults.add(results.get("high"));
                 lowDominanceResults.add(results.get("low"));
             }
@@ -117,7 +117,7 @@ public class PatternManager implements IPatternManager {
                 for (String yCoordinate : coordinates) {
                     if (xCoordinate.equals(yCoordinate)) continue;
                     Map<String, DominanceResult> results;
-                    results = dominanceAlgo.identifyDoubleCoordinateDominance(measurement, xCoordinate, yCoordinate);
+                    results = dominanceProfiler.computeProfile(measurement, xCoordinate, yCoordinate);
                     highDominanceResults.add(results.get("high"));
                     lowDominanceResults.add(results.get("low"));
                 }

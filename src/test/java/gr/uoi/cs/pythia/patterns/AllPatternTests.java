@@ -8,7 +8,7 @@ import org.junit.runners.Suite.SuiteClasses;
 @RunWith(Suite.class)
 @SuiteClasses({ 
 	DominanceColumnSelectorTests.class, 
-	DominanceAlgoTests.class
+	DominanceProfilerTests.class
 })
 public class AllPatternTests {
 

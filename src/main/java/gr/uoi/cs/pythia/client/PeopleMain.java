@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 import gr.uoi.cs.pythia.correlations.CorrelationsMethod;
 import gr.uoi.cs.pythia.histogram.generator.HistogramGeneratorType;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import org.apache.spark.sql.AnalysisException;
 import org.apache.spark.sql.types.DataTypes;
 import org.apache.spark.sql.types.Metadata;
@@ -76,7 +76,7 @@ public class PeopleMain {
         datasetProfiler.declareOutlierParameters(null,2.0); // We have null expecting to be autocompleted !!
 
         // 8.Declare Histogram Parameters
-        datasetProfiler.declareHistogramParameters(new HistogramParameters(HistogramGeneratorType.KEEP_NANS,10));
+        datasetProfiler.declareHistogramParameters(new HistogramProfilerParameters(HistogramGeneratorType.KEEP_NANS,10));
 
         //9. declare CorrelationsMethod parameters
         datasetProfiler.declareCorrelationsParameters(CorrelationsMethod.PEARSON);

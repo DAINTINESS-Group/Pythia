@@ -37,8 +37,8 @@
       <operations public="false" package="false" protected="false" private="false" static="true"/>    
     </display>  
   </class>  
-  <class id="5" language="java" name="gr.uoi.cs.pythia.patterns.dominance.DominanceAlgoV00" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance/DominanceAlgoV00.java" binary="false" 
+  <class id="5" language="java" name="gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerV00" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance/DominanceProfilerV00.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="359" y="779"/>    
     <display autosize="true" stereotype="false" package="true" initial-value="false" signature="false" 
@@ -47,8 +47,8 @@
       <operations public="true" package="true" protected="true" private="false" static="true"/>    
     </display>  
   </class>  
-  <interface id="6" language="java" name="gr.uoi.cs.pythia.patterns.dominance.IDominanceAlgo" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance/IDominanceAlgo.java" binary="false" 
+  <interface id="6" language="java" name="gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerInterface" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance/DominanceProfilerInterface.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="221" y="613"/>    
     <display autosize="true" stereotype="false" package="true" initial-value="false" signature="false" 
@@ -57,8 +57,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </interface>  
-  <class id="7" language="java" name="gr.uoi.cs.pythia.patterns.dominance.DominanceAlgoV01" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance/DominanceAlgoV01.java" binary="false" 
+  <class id="7" language="java" name="gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerV01" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance/DominanceProfilerV01.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="93" y="779"/>    
     <display autosize="true" stereotype="false" package="true" initial-value="false" signature="false" 
@@ -85,7 +85,7 @@
   </realization>  
   <association id="12">    
     <end type="SOURCE" refId="4" navigable="false">      
-      <attribute id="13" name="dominanceAlgo">        
+      <attribute id="13" name="dominanceProfiler">
         <position height="0" width="0" x="0" y="0"/>      
       </attribute>      
       <multiplicity id="14" minimum="0" maximum="1">        

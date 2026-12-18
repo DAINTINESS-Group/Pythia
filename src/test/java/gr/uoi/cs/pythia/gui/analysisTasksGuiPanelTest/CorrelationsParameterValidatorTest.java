@@ -2,7 +2,7 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanelTest;
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
 import gr.uoi.cs.pythia.correlations.CorrelationsMethod;
-import gr.uoi.cs.pythia.correlations.CorrelationsParameters;
+import gr.uoi.cs.pythia.correlations.CorrelationProfilerParameters;
 import gr.uoi.cs.pythia.gui.analysisTasksGuiPanels.CorrelationsParameterValidator;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import org.apache.spark.sql.Dataset;
@@ -92,7 +92,7 @@ public class CorrelationsParameterValidatorTest {
 
     /**
      * Tests the validation and creation of correlation parameters with a valid Pearson method.
-     * Ensures that the validator correctly creates a CorrelationsParameters object.
+     * Ensures that the validator correctly creates a CorrelationProfilerParameters object.
      */
     @Test
     public void testValidateAndCreate_ValidPearsonMethod() {
@@ -104,9 +104,9 @@ public class CorrelationsParameterValidatorTest {
         inputFields.put("Correlation Method", correlationMethodComboBox);
 
         // Call the validateAndCreate method
-        CorrelationsParameters parameters = validator.validateAndCreate(inputFields);
+        CorrelationProfilerParameters parameters = validator.validateAndCreate(inputFields);
 
-        // Verify that the CorrelationsParameters object was created correctly
+        // Verify that the CorrelationProfilerParameters object was created correctly
         assertNotNull(parameters);
         assertEquals(CorrelationsMethod.PEARSON, parameters.method);
     }
@@ -126,7 +126,7 @@ public class CorrelationsParameterValidatorTest {
         inputFields.put("Correlation Method", correlationMethodComboBox);
 
         // Call the validateAndCreate method
-        CorrelationsParameters parameters = validator.validateAndCreate(inputFields);
+        CorrelationProfilerParameters parameters = validator.validateAndCreate(inputFields);
 
         // Verify that the validator returns null for an invalid method
         assertNull(parameters);
@@ -146,7 +146,7 @@ public class CorrelationsParameterValidatorTest {
         inputFields.put("Correlation Method", correlationMethodComboBox);
 
         // Call the validateAndCreate method
-        CorrelationsParameters parameters = validator.validateAndCreate(inputFields);
+        CorrelationProfilerParameters parameters = validator.validateAndCreate(inputFields);
 
         // Verify that the validator returns null for an empty method
         assertNull(parameters);

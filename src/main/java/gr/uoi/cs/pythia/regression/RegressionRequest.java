@@ -5,22 +5,22 @@ import java.util.List;
 
 public class RegressionRequest {
 	
-	private List<RegressionParameters> regressionParameters;
+	private List<RegressionProfilerParameters> regressionParameters;
 
 	public RegressionRequest() {
 		super();
-		this.regressionParameters = new ArrayList<RegressionParameters>();
+		this.regressionParameters = new ArrayList<RegressionProfilerParameters>();
 	}
 	
-	public void addRegression(RegressionParameters parameters) {
+	public void addRegression(RegressionProfilerParameters parameters) {
 		regressionParameters.add(parameters);
 	}
 
-	public List<RegressionParameters> getRegressionParameters() {
+	public List<RegressionProfilerParameters> getRegressionParameters() {
 		return regressionParameters;
 	}
 
-	public void setRegressionParameters(List<RegressionParameters> regressionParameters) {
+	public void setRegressionParameters(List<RegressionProfilerParameters> regressionParameters) {
 		this.regressionParameters = regressionParameters;
 	}
 

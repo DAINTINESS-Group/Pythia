@@ -1,25 +1,25 @@
 package gr.uoi.cs.pythia.engine;
 
-import gr.uoi.cs.pythia.cardinalities.CardinalitiesCalculatorFactory;
-import gr.uoi.cs.pythia.cardinalities.ICardinalitiesCalculator;
-import gr.uoi.cs.pythia.clustering.ClusteringParameters;
-import gr.uoi.cs.pythia.clustering.ClusteringPerformerFactory;
-import gr.uoi.cs.pythia.clustering.IClusteringPerformer;
+import gr.uoi.cs.pythia.cardinalities.CardinalityProfilerFactory;
+import gr.uoi.cs.pythia.cardinalities.CardinalityProfilerInterface;
+import gr.uoi.cs.pythia.clustering.ClusteringProfilerParameters;
+import gr.uoi.cs.pythia.clustering.ClusteringProfilerFactory;
+import gr.uoi.cs.pythia.clustering.ClusteringProfilerInterface;
 import gr.uoi.cs.pythia.config.SparkConfig;
-import gr.uoi.cs.pythia.correlations.CorrelationsCalculatorFactory;
+import gr.uoi.cs.pythia.correlations.CorrelationProfilerFactory;
 import gr.uoi.cs.pythia.correlations.CorrelationsMethod;
-import gr.uoi.cs.pythia.correlations.ICorrelationsCalculator;
+import gr.uoi.cs.pythia.correlations.CorrelationProfilerInterface;
 import gr.uoi.cs.pythia.datatypeIdentifier.ScoreCalculatorManager;
-import gr.uoi.cs.pythia.decisiontree.DecisionTreeManager;
-import gr.uoi.cs.pythia.descriptivestatistics.DescriptiveStatisticsFactory;
-import gr.uoi.cs.pythia.descriptivestatistics.IDescriptiveStatisticsCalculator;
-import gr.uoi.cs.pythia.generalinfo.IBasicInfoCalculator;
-import gr.uoi.cs.pythia.generalinfo.IBasicInfoCalculatorFactory;
+import gr.uoi.cs.pythia.decisiontree.DecisionTreeProfiler;
+import gr.uoi.cs.pythia.descriptivestatistics.DescriptiveStatisticsProfilerFactory;
+import gr.uoi.cs.pythia.descriptivestatistics.DescriptiveStatisticsProfilerInterface;
+import gr.uoi.cs.pythia.generalinfo.GeneralInfoProfilerInterface;
+import gr.uoi.cs.pythia.generalinfo.GeneralInfoProfilerFactory;
 import gr.uoi.cs.pythia.gui.guiScores.WindowScores;
 import gr.uoi.cs.pythia.highlights.HighlightsManagerFactory;
 import gr.uoi.cs.pythia.highlights.HighlightsManagerInterface;
-import gr.uoi.cs.pythia.histogram.HistogramManager;
-import gr.uoi.cs.pythia.histogram.generator.HistogramParameters;
+import gr.uoi.cs.pythia.histogram.HistogramProfiler;
+import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import gr.uoi.cs.pythia.labeling.RuleSet;
 import gr.uoi.cs.pythia.model.Column;
 import gr.uoi.cs.pythia.model.DatasetProfile;
@@ -27,16 +27,16 @@ import gr.uoi.cs.pythia.model.LabeledColumn;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.highlights.HolisticHighlight;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
-import gr.uoi.cs.pythia.outliers.IOutlierAlgo;
-import gr.uoi.cs.pythia.outliers.OutlierAlgoFactory;
+import gr.uoi.cs.pythia.outliers.OutlierProfilerInterface;
+import gr.uoi.cs.pythia.outliers.OutlierProfilerFactory;
 import gr.uoi.cs.pythia.patterns.IPatternManager;
 import gr.uoi.cs.pythia.patterns.IPatternManagerFactory;
 import gr.uoi.cs.pythia.patterns.dominance.DominanceColumnSelectionMode;
-import gr.uoi.cs.pythia.patterns.dominance.DominanceParameters;
+import gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerParameters;
 import gr.uoi.cs.pythia.reader.IDatasetReaderFactory;
-import gr.uoi.cs.pythia.regression.IRegressionPerformer;
-import gr.uoi.cs.pythia.regression.RegressionParameters;
-import gr.uoi.cs.pythia.regression.RegressionPerformerFactory;
+import gr.uoi.cs.pythia.regression.RegressionProfilerInterface;
+import gr.uoi.cs.pythia.regression.RegressionProfilerParameters;
+import gr.uoi.cs.pythia.regression.RegressionProfilerFactory;
 import gr.uoi.cs.pythia.regression.RegressionRequest;
 import gr.uoi.cs.pythia.report.IReportGenerator;
 import gr.uoi.cs.pythia.report.ReportGeneratorFactory;
@@ -70,24 +70,24 @@ public class DatasetProfiler implements IDatasetProfiler {
 
 	private final Logger logger = Logger.getLogger(DatasetProfiler.class);
 	private final IDatasetReaderFactory dataFrameReaderFactory;
-	private final IBasicInfoCalculatorFactory basicInfoCalculatorFactory;
-	private final CardinalitiesCalculatorFactory cardinalitiesCalculatorFactory;
+	private final GeneralInfoProfilerFactory generalInfoProfilerFactory;
+	private final CardinalityProfilerFactory cardinalityProfilerFactory;
 	private DatasetProfile datasetProfile;
 	private Dataset<Row> dataset;
-	private DominanceParameters dominanceParameters;
+	private DominanceProfilerParameters dominanceParameters;
 	private boolean hasComputedDescriptiveStats;
 	private boolean hasComputedAllPairsCorrelations;
 	private OutlierType outlierType;
 	private double outlierThreshold;
 	private RegressionRequest regressionRequest;
-	private ClusteringParameters clusteringParameters;
+	private ClusteringProfilerParameters clusteringParameters;
 	private HighlightsManagerInterface highlightsManager;
 	
 	//package-private for the moment
 	List<HolisticHighlight> holisticHighlights;
 	private final SparkSession sparkSession;
 
-	private HistogramParameters histogramParameters;
+	private HistogramProfilerParameters histogramParameters;
 	private CorrelationsMethod correlationsMethod;
 	private ScoreCalculatorManager scoreCalculatorManager;
 
@@ -96,8 +96,8 @@ public class DatasetProfiler implements IDatasetProfiler {
 		SparkConfig sparkConfig = new SparkConfig();
 		sparkSession = SparkSession.builder().appName(sparkConfig.getAppName()).master(sparkConfig.getMaster()).config("spark.sql.warehouse.dir", sparkConfig.getSparkWarehouse()).getOrCreate();
 		this.dataFrameReaderFactory = new IDatasetReaderFactory(sparkSession);
-		this.basicInfoCalculatorFactory = new IBasicInfoCalculatorFactory();
-		this.cardinalitiesCalculatorFactory = new CardinalitiesCalculatorFactory();
+		this.generalInfoProfilerFactory = new GeneralInfoProfilerFactory();
+		this.cardinalityProfilerFactory = new CardinalityProfilerFactory();
 		this.hasComputedDescriptiveStats = false;
 		this.hasComputedAllPairsCorrelations = false;
 	}
@@ -117,11 +117,11 @@ public class DatasetProfiler implements IDatasetProfiler {
 			String columnName = fields[i].name();
 			String dataType = fields[i].dataType().toString();
 			Column column = new Column(i, columnName, dataType);
-			ICardinalitiesCalculator cardinalitiesCalculator = cardinalitiesCalculatorFactory.createCardinalitiesCalculator(dataset,columnName);
-			column.setCardinalitiesProfile(cardinalitiesCalculator.computeCardinalityProfile());
+			CardinalityProfilerInterface cardinalityProfiler = cardinalityProfilerFactory.createCardinalityProfiler(dataset,columnName);
+			column.setCardinalitiesProfile(cardinalityProfiler.computeProfile());
 			columns.add(column);
 		}
-		IBasicInfoCalculator calculator = basicInfoCalculatorFactory.createBasicInfoCalculator(dataset,absolutePath);
+		GeneralInfoProfilerInterface calculator = generalInfoProfilerFactory.createGeneralInfoProfiler(dataset,absolutePath);
 		long numberOfLines = calculator.getNumberOfLines();
 		Double fileSize = calculator.getFileSize();
 		datasetProfile = new DatasetProfile(alias, absolutePath, columns,executionDateTime,numberOfLines,fileSize);
@@ -156,13 +156,13 @@ public class DatasetProfiler implements IDatasetProfiler {
 			String columnName = fields[i].name();
 			String dataType = fields[i].dataType().toString();
 			Column column = new Column(i, columnName, dataType);
-			CardinalitiesCalculatorFactory cardinalitiesCalculatorFactory = new CardinalitiesCalculatorFactory();
-			ICardinalitiesCalculator cardinalitiesCalculator = cardinalitiesCalculatorFactory.createCardinalitiesCalculator(dataset, columnName);
-			column.setCardinalitiesProfile(cardinalitiesCalculator.computeCardinalityProfile());
+			CardinalityProfilerFactory cardinalityProfilerFactory = new CardinalityProfilerFactory();
+			CardinalityProfilerInterface cardinalityProfiler = cardinalityProfilerFactory.createCardinalityProfiler(dataset, columnName);
+			column.setCardinalitiesProfile(cardinalityProfiler.computeProfile());
 			columns.add(column);
 		}
-		IBasicInfoCalculatorFactory basicInfoCalculatorFactory =  new IBasicInfoCalculatorFactory();
-		IBasicInfoCalculator calculator = basicInfoCalculatorFactory.createBasicInfoCalculator(dataset, absolutePath);
+		GeneralInfoProfilerFactory generalInfoProfilerFactory =  new GeneralInfoProfilerFactory();
+		GeneralInfoProfilerInterface calculator = generalInfoProfilerFactory.createGeneralInfoProfiler(dataset, absolutePath);
 		long numberOfLines = calculator.getNumberOfLines();
 		Double fileSize = calculator.getFileSize();
 		datasetProfile = new DatasetProfile(alias, absolutePath, columns, executionDateTime, numberOfLines, fileSize);
@@ -199,7 +199,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 	public void declareDominanceParameters(
 			DominanceColumnSelectionMode dominanceColumnSelectionMode,
 			String[] measurementColumns, String[] coordinateColumns) {
-		this.dominanceParameters = new DominanceParameters(
+		this.dominanceParameters = new DominanceProfilerParameters(
 				dominanceColumnSelectionMode,
 				measurementColumns, coordinateColumns);
 		logger.info(String.format("Declared dominance parameters with \"%s\" column selection mode", 
@@ -237,7 +237,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 	
 	@Override
 	public void declareClusteringParameters(ClusteringType clusteringType, int K, List<String> selectedFeatures) {
-		this.clusteringParameters = new ClusteringParameters(clusteringType, K, selectedFeatures);
+		this.clusteringParameters = new ClusteringProfilerParameters(clusteringType, K, selectedFeatures);
 	}
 	
 	@Override
@@ -282,9 +282,9 @@ public class DatasetProfiler implements IDatasetProfiler {
 	private void computeDescriptiveStats() {
 		Instant start = Instant.now();
 		
-		DescriptiveStatisticsFactory factory = new DescriptiveStatisticsFactory();
-		IDescriptiveStatisticsCalculator calculator = factory.getDefaultCalculator();
-		calculator.computeDescriptiveStats(dataset, datasetProfile);
+		DescriptiveStatisticsProfilerFactory factory = new DescriptiveStatisticsProfilerFactory();
+		DescriptiveStatisticsProfilerInterface calculator = factory.getDefaultProfiler();
+		calculator.computeProfile(dataset, datasetProfile);
 		logger.info(
 				String.format("Computed Descriptive Statistics Profile for dataset: '%s'", datasetProfile.getAlias()));
 		hasComputedDescriptiveStats = true;
@@ -298,8 +298,8 @@ public class DatasetProfiler implements IDatasetProfiler {
 	private void computeAllHistograms() throws IOException {
 		Instant start = Instant.now();
 		
-		HistogramManager histogramManager = new HistogramManager(datasetProfile, dataset,histogramParameters);
-		histogramManager.createAllHistograms();
+		HistogramProfiler histogramProfiler = new HistogramProfiler(datasetProfile, dataset,histogramParameters);
+		histogramProfiler.computeProfile();
 		logger.info(String.format("Computed Histogram(s) for dataset: '%s'", datasetProfile.getAlias()));
 		
 		Instant end = Instant.now();
@@ -310,9 +310,9 @@ public class DatasetProfiler implements IDatasetProfiler {
 	private void computeAllPairsCorrelations() {
 		Instant start = Instant.now();
 		
-		CorrelationsCalculatorFactory factory = new CorrelationsCalculatorFactory();
-		ICorrelationsCalculator calculator = factory.createCorrelationsCalculator(correlationsMethod);
-		calculator.calculateAllPairsCorrelations(dataset, datasetProfile);
+		CorrelationProfilerFactory factory = new CorrelationProfilerFactory();
+		CorrelationProfilerInterface calculator = factory.createCorrelationProfiler(correlationsMethod);
+		calculator.computeProfile(dataset, datasetProfile);
 		logger.info(String.format("Computed Correlations Profile for dataset: '%s'", datasetProfile.getAlias()));
 		hasComputedAllPairsCorrelations = true;
 		
@@ -324,8 +324,8 @@ public class DatasetProfiler implements IDatasetProfiler {
 	private void extractAllDecisionTrees() throws IOException {
 		Instant start = Instant.now();
 		
-		DecisionTreeManager decisionTreeManager = new DecisionTreeManager(dataset, datasetProfile);
-		List<String> labeledColumnNames = decisionTreeManager.extractAllDecisionTrees();
+		DecisionTreeProfiler decisionTreeProfiler = new DecisionTreeProfiler(dataset, datasetProfile);
+		List<String> labeledColumnNames = decisionTreeProfiler.computeProfile();
 		for (String labeledColumnName : labeledColumnNames) {
 			logger.info(String.format("Computed Decision Tree(s) for labeled column: %s", labeledColumnName));
 		}
@@ -359,14 +359,14 @@ public class DatasetProfiler implements IDatasetProfiler {
 	private void identifyOutliers(){
 		Instant start = Instant.now();
 		if (!hasComputedDescriptiveStats) computeDescriptiveStats();
-		OutlierAlgoFactory factory = new OutlierAlgoFactory();
+		OutlierProfilerFactory factory = new OutlierProfilerFactory();
 
 		//Todo check this call.
 		// in case who have forgot call  declareOutlierParameters in clients , we take nulls. e.g not initialize threshold ,outlierType
 		//declareOutlierParameters(outlierType,outlierThreshold);
 
-		IOutlierAlgo algoOutlier = factory.createOutlierAlgo(this.outlierType,this.outlierThreshold);
-		algoOutlier.identifyOutliers(this.dataset, this.datasetProfile);
+		OutlierProfilerInterface outlierProfiler = factory.createOutlierProfiler(this.outlierType,this.outlierThreshold);
+		outlierProfiler.computeProfile(this.dataset, this.datasetProfile);
 		logger.info(String.format("Identified outliers for dataset %s", datasetProfile.getAlias()));
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
@@ -378,11 +378,11 @@ public class DatasetProfiler implements IDatasetProfiler {
 		Instant start = Instant.now();
 		if (!hasComputedAllPairsCorrelations) computeAllPairsCorrelations();
 		
-		for(RegressionParameters regressionParameters : regressionRequest.getRegressionParameters()) {
-			RegressionPerformerFactory factory = new RegressionPerformerFactory();
-			IRegressionPerformer regressionPerformer = factory.createRegressionPerformer(regressionParameters, datasetProfile);
+		for(RegressionProfilerParameters regressionParameters : regressionRequest.getRegressionParameters()) {
+			RegressionProfilerFactory factory = new RegressionProfilerFactory();
+			RegressionProfilerInterface regressionProfiler = factory.createRegressionProfiler(regressionParameters, datasetProfile);
 
-			regressionPerformer.performRegression(dataset);
+			regressionProfiler.computeProfile(dataset);
 		}
 
 		Instant end = Instant.now();
@@ -394,9 +394,9 @@ public class DatasetProfiler implements IDatasetProfiler {
 	private void performClustering()  {
 		Instant start = Instant.now();
 		
-		ClusteringPerformerFactory clusteringFactory = new ClusteringPerformerFactory();
-		IClusteringPerformer clusteringPerformer = clusteringFactory.createClusteringPerformer(clusteringParameters, datasetProfile);
-		clusteringPerformer.performClustering(dataset);		
+		ClusteringProfilerFactory clusteringFactory = new ClusteringProfilerFactory();
+		ClusteringProfilerInterface clusteringProfiler = clusteringFactory.createClusteringProfiler(clusteringParameters, datasetProfile);
+		clusteringProfiler.computeProfile(dataset);
 		
 		Instant end = Instant.now();
 		Duration duration = Duration.between(start, end);
@@ -458,7 +458,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 	}
 
 	@Override
-	public void declareHistogramParameters(HistogramParameters histogramParameters){
+	public void declareHistogramParameters(HistogramProfilerParameters histogramParameters){
 		this.histogramParameters = histogramParameters;
 	}
 

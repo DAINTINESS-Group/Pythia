@@ -14,7 +14,7 @@ import gr.uoi.cs.pythia.engine.IDatasetProfiler;
 import gr.uoi.cs.pythia.engine.IDatasetProfilerFactory;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
-import gr.uoi.cs.pythia.regression.RegressionParameters;
+import gr.uoi.cs.pythia.regression.RegressionProfilerParameters;
 import gr.uoi.cs.pythia.regression.RegressionRequest;
 import gr.uoi.cs.pythia.report.ReportGeneratorConstants;
 import gr.uoi.cs.pythia.model.regression.RegressionType;
@@ -39,13 +39,13 @@ public class DataMiningCars {
     
     datasetProfiler.declareOutlierParameters(OutlierType.Z_SCORE, 1.0);
     RegressionRequest regressionRequest = new RegressionRequest();
-    regressionRequest.addRegression(new RegressionParameters(
+    regressionRequest.addRegression(new RegressionProfilerParameters(
     		Arrays.asList("tax"), "price", RegressionType.LINEAR, null));
-    regressionRequest.addRegression(new RegressionParameters(
+    regressionRequest.addRegression(new RegressionProfilerParameters(
     		Arrays.asList("tax", "mileage"), "price", RegressionType.MULTIPLE_LINEAR, null));
-    regressionRequest.addRegression(new RegressionParameters(
+    regressionRequest.addRegression(new RegressionProfilerParameters(
     		null, "price", RegressionType.AUTOMATED, 0.05));
-    regressionRequest.addRegression(new RegressionParameters(
+    regressionRequest.addRegression(new RegressionProfilerParameters(
     		Arrays.asList("tax"), "price", RegressionType.POLYNOMIAL, (double)3));
     datasetProfiler.declareRegressionRequest(regressionRequest);
     

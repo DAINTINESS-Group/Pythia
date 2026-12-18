@@ -2,7 +2,7 @@ package gr.uoi.cs.pythia.gui.analysisTasksGuiPanelTest;
 
 
 import gr.uoi.cs.pythia.Appcontroller.AppController;
-import gr.uoi.cs.pythia.clustering.ClusteringParameters;
+import gr.uoi.cs.pythia.clustering.ClusteringProfilerParameters;
 import gr.uoi.cs.pythia.gui.analysisTasksGuiPanels.ClusteringParameterValidator;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.model.clustering.ClusteringType;
@@ -106,7 +106,7 @@ public class ClusteringParameterValidatorTest {
 
     /**
      * Tests the validation and creation of clustering parameters with valid inputs.
-     * Ensures that the validator correctly creates a ClusteringParameters object.
+     * Ensures that the validator correctly creates a ClusteringProfilerParameters object.
      */
     @Test
     public void testValidateAndCreate_ValidInputs() {
@@ -117,7 +117,7 @@ public class ClusteringParameterValidatorTest {
         inputFields.put("Clustering Type", clusteringTypeComboBox);
         inputFields.put("Number of Clusters", numberOfClustersField);
         inputFields.put("Selected Features (comma-separated)", selectedFeaturesField);
-        ClusteringParameters parameters = validator.validateAndCreate(inputFields);
+        ClusteringProfilerParameters parameters = validator.validateAndCreate(inputFields);
         assertNotNull(parameters);
         assertEquals(ClusteringType.KMEANS, parameters.getType());
         assertEquals(3, parameters.getNumOfClusters());
@@ -139,7 +139,7 @@ public class ClusteringParameterValidatorTest {
         inputFields.put("Selected Features (comma-separated)", selectedFeaturesField);
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Error"));
-            ClusteringParameters parameters = validator.validateAndCreate(inputFields);
+            ClusteringProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);
         });
     }
@@ -159,7 +159,7 @@ public class ClusteringParameterValidatorTest {
         inputFields.put("Selected Features (comma-separated)", selectedFeaturesField);
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Error"));
-            ClusteringParameters parameters = validator.validateAndCreate(inputFields);
+            ClusteringProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);
         });
     }
@@ -180,7 +180,7 @@ public class ClusteringParameterValidatorTest {
         inputFields.put("Selected Features (comma-separated)", selectedFeaturesField);
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Error"));
-            ClusteringParameters parameters = validator.validateAndCreate(inputFields);
+            ClusteringProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);
         });
     }
@@ -200,7 +200,7 @@ public class ClusteringParameterValidatorTest {
         inputFields.put("Selected Features (comma-separated)", selectedFeaturesField);
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Error"));
-            ClusteringParameters parameters = validator.validateAndCreate(inputFields);
+            ClusteringProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);
         });
     }
@@ -220,7 +220,7 @@ public class ClusteringParameterValidatorTest {
         inputFields.put("Selected Features (comma-separated)", selectedFeaturesField);
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Error"));
-            ClusteringParameters parameters = validator.validateAndCreate(inputFields);
+            ClusteringProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);
         });
     }
@@ -241,7 +241,7 @@ public class ClusteringParameterValidatorTest {
         inputFields.put("Selected Features (comma-separated)", selectedFeaturesField);
         SwingUtilities.invokeAndWait(() -> {
             SwingUtilities.invokeLater(() -> AutoCloseDialog.closeErrorDialog("Error"));
-            ClusteringParameters parameters = validator.validateAndCreate(inputFields);
+            ClusteringProfilerParameters parameters = validator.validateAndCreate(inputFields);
             assertNull(parameters);
         });
     }

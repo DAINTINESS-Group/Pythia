@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.decisiontree;
 
 import gr.uoi.cs.pythia.decisiontree.generator.DecisionTreeGeneratorFactory;
-import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeParams;
+import gr.uoi.cs.pythia.decisiontree.input.DecisionTreeProfilerParameters;
 import gr.uoi.cs.pythia.model.decisiontree.DecisionTree;
 import gr.uoi.cs.pythia.model.decisiontree.node.DecisionTreeNode;
 import gr.uoi.cs.pythia.model.decisiontree.node.FeatureType;
@@ -19,7 +19,7 @@ public class DecisionTreeNodesTests {
     @BeforeClass
     public static void initializeDecisionTree() {
         String[] selectedFeatures = {"Income", "Price", "Age", "ShelveLoc"};
-        DecisionTreeParams decisionTreeParams = new DecisionTreeParams
+        DecisionTreeProfilerParameters decisionTreeParams = new DecisionTreeProfilerParameters
                 .Builder(AllDecisionTreeTests.dtResource.getRuleSet().getNewColumnName(),
                 AllDecisionTreeTests.dtResource.getTargetColumns())
                 .selectedFeatures(Arrays.asList(selectedFeatures))

@@ -19,8 +19,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </enumeration>  
-  <interface id="3" language="java" name="gr.uoi.cs.pythia.outliers.IOutlierAlgo" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/IOutlierAlgo.java" binary="false" corner="BOTTOM_RIGHT">    
+  <interface id="3" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfilerInterface" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfilerInterface.java" binary="false" corner="BOTTOM_RIGHT">
     <position height="-1" width="-1" x="280" y="334"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
@@ -28,8 +28,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </interface>  
-  <class id="4" language="java" name="gr.uoi.cs.pythia.outliers.ZScoreOutlierAlgo" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/ZScoreOutlierAlgo.java" binary="false" corner="BOTTOM_RIGHT">    
+  <class id="4" language="java" name="gr.uoi.cs.pythia.outliers.ZScoreOutlierProfiler" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/ZScoreOutlierProfiler.java" binary="false" corner="BOTTOM_RIGHT">
     <position height="-1" width="-1" x="749" y="561"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
@@ -37,8 +37,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </class>  
-  <class id="5" language="java" name="gr.uoi.cs.pythia.outliers.NormalizedScoreOutlierAlgo" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/NormalizedScoreOutlierAlgo.java" binary="false" 
+  <class id="5" language="java" name="gr.uoi.cs.pythia.outliers.NormalizedScoreOutlierProfiler" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/NormalizedScoreOutlierProfiler.java" binary="false"
     corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="180" y="560"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
@@ -47,8 +47,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </class>  
-  <class id="6" language="java" name="gr.uoi.cs.pythia.outliers.OutlierAlgo" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierAlgo.java" binary="false" corner="BOTTOM_RIGHT">    
+  <class id="6" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfiler" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfiler.java" binary="false" corner="BOTTOM_RIGHT">
     <position height="-1" width="-1" x="473" y="815"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
@@ -56,8 +56,8 @@
       <operations public="true" package="true" protected="true" private="true" static="true"/>    
     </display>  
   </class>  
-  <class id="7" language="java" name="gr.uoi.cs.pythia.outliers.OutlierAlgoFactory" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierAlgoFactory.java" binary="false" corner="BOTTOM_RIGHT">    
+  <class id="7" language="java" name="gr.uoi.cs.pythia.outliers.OutlierProfilerFactory" project="Pythia"
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers/OutlierProfilerFactory.java" binary="false" corner="BOTTOM_RIGHT">
     <position height="-1" width="-1" x="664" y="332"/>    
     <display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
       sort-features="false" accessors="true" visibility="true">      
