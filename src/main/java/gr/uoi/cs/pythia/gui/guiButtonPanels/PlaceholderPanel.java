@@ -3,7 +3,7 @@ package gr.uoi.cs.pythia.gui.guiButtonPanels;
 import javax.swing.*;
 import java.awt.*;
 
-class PlaceholderPanel extends JPanel {
+public class PlaceholderPanel extends JPanel {
 
 	/**
 	 * 

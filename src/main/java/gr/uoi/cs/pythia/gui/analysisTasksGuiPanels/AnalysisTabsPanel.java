@@ -108,8 +108,6 @@ public class AnalysisTabsPanel extends JPanel {
                     //ex.printStackTrace();
                 } finally {
                     SwingUtilities.invokeLater(AnalysisTabsPanel.this::hideProgressDialog);
-                    //MainWindow.getMainWindow().setOnShowResultsButton();
-                    //MainWindow.getMainWindow().showNavigationPanel();
                     //mainCardLayout.first(mainCardPanel);
                     //mainCardLayout.next(mainCardPanel);
                     //mainCardLayout.next(mainCardPanel);

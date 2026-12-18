@@ -1,4 +1,10 @@
-package gr.uoi.cs.pythia.gui.guiButtonPanels;
+package gr.uoi.cs.pythia.gui;
+
+import gr.uoi.cs.pythia.Appcontroller.AppController;
+import gr.uoi.cs.pythia.gui.guiButtonPanels.ApplicationNavigationPanel;
+import gr.uoi.cs.pythia.gui.guiButtonPanels.NavigationListener;
+import gr.uoi.cs.pythia.gui.guiButtonPanels.PlaceholderPanel;
+import gr.uoi.cs.pythia.gui.guiScores.WindowScores;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,11 +27,10 @@ public class MainWindow extends JFrame implements NavigationListener{
         setSize(1200, 600);
         setLayout(new BorderLayout());
 
-        //navigationPanel = new ApplicationNavigationPanel();
         cardPanel = new JPanel(new CardLayout());
         cardLayout = (CardLayout) cardPanel.getLayout();
         cardPanel.add(new PlaceholderPanel(), "placeholder");
-        navigationPanel = new ApplicationNavigationPanel(cardPanel,cardLayout);
+        navigationPanel = new ApplicationNavigationPanel(cardPanel, cardLayout, this);
 
         add(navigationPanel, BorderLayout.WEST);
         add(cardPanel, BorderLayout.CENTER);
@@ -33,6 +38,13 @@ public class MainWindow extends JFrame implements NavigationListener{
         setVisible(true);
     }
 
+    @Override
+    public void showDataTypeScores() {
+        AppController controller = AppController.getInstance();
+        new WindowScores(controller.getDataset(), controller.getScoresPerColumnMap());
+    }
+
+    @Override
     public void showCard(Component component, String cardName) {
         cardPanel.add(component, cardName);
         cardLayout.show(cardPanel, cardName);
@@ -55,7 +67,7 @@ public class MainWindow extends JFrame implements NavigationListener{
 
     @Override
     public void showNavigationPanel(){
-        showCard(navigationPanel, "navigationPanel");
+        cardLayout.show(cardPanel, "placeholder");
     }
 
     @Override

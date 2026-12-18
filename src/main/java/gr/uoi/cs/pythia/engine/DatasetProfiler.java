@@ -15,7 +15,6 @@ import gr.uoi.cs.pythia.descriptivestatistics.DescriptiveStatisticsProfilerFacto
 import gr.uoi.cs.pythia.descriptivestatistics.DescriptiveStatisticsProfilerInterface;
 import gr.uoi.cs.pythia.generalinfo.GeneralInfoProfilerInterface;
 import gr.uoi.cs.pythia.generalinfo.GeneralInfoProfilerFactory;
-import gr.uoi.cs.pythia.gui.guiScores.WindowScores;
 import gr.uoi.cs.pythia.highlights.HighlightsManagerFactory;
 import gr.uoi.cs.pythia.highlights.HighlightsManagerInterface;
 import gr.uoi.cs.pythia.histogram.HistogramProfiler;
@@ -62,7 +61,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static org.apache.spark.sql.functions.expr;
 
@@ -110,6 +108,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 		File file = new File(path);
 		String absolutePath = file.getAbsolutePath();
 		dataset = dataFrameReaderFactory.createDataframeReader(absolutePath, schema).read();
+		scoreCalculatorManager = null;
 
 		List<Column> columns = new ArrayList<>();
 		StructField[] fields = dataset.schema().fields();
@@ -147,8 +146,7 @@ public class DatasetProfiler implements IDatasetProfiler {
 		dataset = dataFrameReaderFactory.createDataframeReader(absolutePath, null).read();
 		scoreCalculatorManager = new ScoreCalculatorManager(dataset);
 		scoreCalculatorManager.calculateScores();
-		Map<String, Map<DataType,Integer>> map = scoreCalculatorManager.getScoresPerColumnMap();
-		new WindowScores(dataset,map);
+
 		List<Column> columns = new ArrayList<>();
 
 		StructField[] fields = dataset.schema().fields();
@@ -454,6 +452,19 @@ public class DatasetProfiler implements IDatasetProfiler {
 
 	@Override
 	public void setDataset(Dataset<Row> dataset){
+		// A cast can merge distinct values or turn invalid values into nulls.
+		if (datasetProfile != null && dataset != null) {
+			for (StructField field : dataset.schema().fields()) {
+				Column column = datasetProfile.getColumn(field.name());
+				String type = field.dataType().toString();
+				if (column != null && !type.equals(column.getDatatype())) {
+					CardinalityProfilerInterface profiler =
+							cardinalityProfilerFactory.createCardinalityProfiler(dataset, field.name());
+					column.setCardinalitiesProfile(profiler.computeProfile());
+					column.setDatatype(type);
+				}
+			}
+		}
 		this.dataset = dataset;
 	}
 

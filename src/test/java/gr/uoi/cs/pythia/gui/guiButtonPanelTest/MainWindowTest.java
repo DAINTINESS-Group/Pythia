@@ -1,7 +1,8 @@
 package gr.uoi.cs.pythia.gui.guiButtonPanelTest;
 
 import gr.uoi.cs.pythia.gui.guiButtonPanels.ApplicationNavigationPanel;
-import gr.uoi.cs.pythia.gui.guiButtonPanels.MainWindow;
+import gr.uoi.cs.pythia.gui.MainWindow;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -11,6 +12,11 @@ import static org.junit.Assert.*;
 public class MainWindowTest {
 
     private MainWindow mainWindow;
+
+    @After
+    public void disposeWindow() {
+        mainWindow.dispose();
+    }
 
     @Before
     public void setUp() {

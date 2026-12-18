@@ -8,7 +8,7 @@ import gr.uoi.cs.pythia.engine.DatasetProfilerParameters;
 import gr.uoi.cs.pythia.engine.IDatasetProfiler;
 import gr.uoi.cs.pythia.histogram.generator.HistogramProfilerParameters;
 import gr.uoi.cs.pythia.labeling.RuleSet;
-import gr.uoi.cs.pythia.model.Column;
+import gr.uoi.cs.pythia.util.HighlightParameters;
 import gr.uoi.cs.pythia.model.DatasetProfile;
 import gr.uoi.cs.pythia.outliers.OutlierProfilerParameters;
 import gr.uoi.cs.pythia.patterns.dominance.DominanceProfilerParameters;
@@ -70,6 +70,7 @@ public class AppController{
         pathSchema = loadSchema;
         StructType schema = readFile();
         profiler.registerDataset(alias, path, schema);
+        selectedDataTypes.clear();
         datasetProfile = profiler.getDatasetProfile();
         dataset = profiler.getDataset();
 
@@ -85,6 +86,8 @@ public class AppController{
             throw new IllegalArgumentException("Dataset path cannot be empty");
         }
         profiler.registerDataset(alias, path);
+        dataset = profiler.getDataset();
+        selectedDataTypes.clear();
         datasetProfile = profiler.getDatasetProfile();
 
     }
@@ -106,42 +109,24 @@ public class AppController{
                     if(fieldType instanceof DecimalType){
                         DataType targetType = findMaxScale(columnName);
                         dataset = dataset.withColumn(columnName, dataset.col(columnName).cast(targetType));
-                        updateColumnType(columnName, targetType);
                     } else if(fieldType instanceof BooleanType){
                         dataset = dataset.withColumn(columnName, functions.when(
                                         functions.lower(functions.col(columnName)).isin("true", "1", "yes", "on", "enabled", "ok"), true)
                                 .when(functions.lower(functions.col(columnName)).isin("false", "0", "no", "off", "disabled"), false)
                                 .otherwise(null));
-                        updateColumnType(columnName, DataTypes.BooleanType);
                     } else {
                         dataset = dataset.withColumn(columnName, dataset.col(columnName).cast(fieldType));
-                        updateColumnType(columnName, fieldType);
                     }
                 } catch (Exception e) {
                     System.err.println("Error casting column "+columnName+" to type "+fieldType+": "+e.getMessage());
                     dataset = dataset.withColumn(columnName, dataset.col(columnName).cast(DataTypes.StringType));
-                    updateColumnType(columnName, DataTypes.StringType);
                 }
             } else {
                 dataset = dataset.withColumn(columnName, dataset.col(columnName).cast(DataTypes.StringType));
-                updateColumnType(columnName, DataTypes.StringType);
             }
         }
         dataset.cache().count();
         profiler.setDataset(dataset);
-    }
-
-    private void updateColumnType(String columnName, DataType targetType){
-        if(profiler.getDatasetProfile()!=null){
-            List<Column> columnList = profiler.getDatasetProfile().getColumns();
-            for(Column column : columnList){
-                if(column.getName().equals(columnName)){
-                    column.setDatatype(targetType.toString());
-                    break;
-                }
-            }
-            profiler.getDatasetProfile().setColumns(columnList);
-        }
     }
 
     private DataType findMaxScale(String columnName){
@@ -235,6 +220,13 @@ public class AppController{
                 dominanceParameters.getColumnSelectionMode(),
                 dominanceParameters.getMeasurementColumns(),
                 dominanceParameters.getCoordinateColumns());
+    }
+
+    public void createDatasetProfileParameters(String path, boolean descriptiveStats, boolean histograms,
+            boolean correlations, boolean decisionTrees, boolean dominance, boolean outliers,
+            boolean regression, boolean clustering, HighlightParameters highlights) {
+        createDatasetProfileParameters(new DatasetProfilerParameters(path, descriptiveStats, histograms,
+                correlations, decisionTrees, dominance, outliers, regression, clustering, highlights));
     }
 
     public void createDatasetProfileParameters(DatasetProfilerParameters parameters){
@@ -398,6 +390,10 @@ public class AppController{
             field.put("nullable", true); // You can change this if needed
             fields.put(field);
         }
+    }
+
+    public Map<String, Map<DataType, Integer>> getScoresPerColumnMap() {
+        return getScoreCalculatorManager().getScoresPerColumnMap();
     }
 
     public ScoreCalculatorManager getScoreCalculatorManager(){

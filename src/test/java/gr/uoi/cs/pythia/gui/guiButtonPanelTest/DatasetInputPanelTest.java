@@ -20,7 +20,7 @@ public class DatasetInputPanelTest {
     @Before
     public void setUp() {
         // Initialize DatasetInputPanel before each test
-        panel = new DatasetInputPanel();
+        panel = new DatasetInputPanel(new TestNavigation());
     }
 
     /**

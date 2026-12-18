@@ -22,7 +22,10 @@ public class AnalysisSelectionPanel extends JPanel {
     private final JPanel cardPanel;
     private final CardLayout cardLayout;
 
-    public AnalysisSelectionPanel(JPanel cardPanel,CardLayout cardLayout) {
+    private final NavigationListener navigation;
+
+    public AnalysisSelectionPanel(JPanel cardPanel, CardLayout cardLayout, NavigationListener navigation) {
+        this.navigation = navigation;
         this.cardPanel = cardPanel;
         this.cardLayout = cardLayout;
 
@@ -158,8 +161,8 @@ public class AnalysisSelectionPanel extends JPanel {
 
     private void showAnalysisTabs(ArrayList<String> selectedAnalyses) {
         AnalysisTabsPanel tabsGUI = new AnalysisTabsPanel(selectedAnalyses, path,cardPanel,cardLayout);
-        MainWindow.getMainWindow().setOnShowResultsButton();
-        MainWindow.getMainWindow().showCard(tabsGUI, "analysisTabs");
+        navigation.setOnShowResultsButton();
+        navigation.showCard(tabsGUI, "analysisTabs");
     }
 
     public JCheckBox[] getCheckBoxes() {

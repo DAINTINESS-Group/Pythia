@@ -6,10 +6,11 @@ import gr.uoi.cs.pythia.gui.analysisTasksGuiPanels.ReportGeneratorGUI;
 import gr.uoi.cs.pythia.gui.guiButtonPanels.AnalysisSelectionPanel;
 import gr.uoi.cs.pythia.gui.guiButtonPanels.ApplicationNavigationPanel;
 import gr.uoi.cs.pythia.gui.guiButtonPanels.DatasetInputPanel;
-import gr.uoi.cs.pythia.gui.guiButtonPanels.MainWindow;
+import gr.uoi.cs.pythia.gui.MainWindow;
 import gr.uoi.cs.pythia.gui.resultsGui.ResultsPanelManager;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -24,11 +25,16 @@ public class ApplicationNavigationPanelTest {
     private ApplicationNavigationPanel panel;
     private MainWindow mainWindow;
 
+    @After
+    public void disposeWindow() {
+        mainWindow.dispose();
+    }
+
     @Before
     public void setUp() {
         // Initialize MainWindow and ApplicationNavigationPanel before each test
         mainWindow = new MainWindow();
-        panel = new ApplicationNavigationPanel(null, null);
+        panel = mainWindow.getNavigationPanel();
     }
 
     /**
@@ -127,8 +133,6 @@ public class ApplicationNavigationPanelTest {
      */
     @Test
     public void testAnalysisProfileButton() {
-        panel = new ApplicationNavigationPanel(null, null);
-        mainWindow.getContentPane().add(panel);
         JButton analysisProfileButton = findButton(panel, "Analysis Tasks Profile");
         assertNotNull(analysisProfileButton);
         for (ActionListener al : analysisProfileButton.getActionListeners()) {
@@ -146,7 +150,7 @@ public class ApplicationNavigationPanelTest {
      */
     @Test
     public void testSetShowResults() {
-        panel.analysisPanel = new AnalysisSelectionPanel(null, null);
+        panel.analysisPanel = new AnalysisSelectionPanel(mainWindow.getCardPanel(), mainWindow.getCardLayout(), mainWindow);
         panel.setOnShowResultsButton();
         JButton showResultsButton = findButton(panel, "Show Results");
         assertNotNull(showResultsButton);
