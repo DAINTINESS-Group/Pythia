@@ -1,285 +1,305 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <class-diagram version="1.2.4" icons="true" automaticImage="PNG" always-add-relationships="true" generalizations="true" 
   realizations="true" associations="true" dependencies="true" nesting-relationships="true" router="FAN">  
-  <package id="1" language="java" name="gr.uoi.cs.pythia.model" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="940" y="800"/>    
-    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
-  </package>  
-  <package id="2" language="java" name="gr.uoi.cs.pythia.reader" project="Pythia" 
+  <package id="1" language="java" name="gr.uoi.cs.pythia.reader" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/reader" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="507" y="275"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="3" language="java" name="gr.uoi.cs.pythia.histogram" project="Pythia" 
+  <package id="2" language="java" name="gr.uoi.cs.pythia.histogram" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/histogram" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="760" y="543"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="4" language="java" name="gr.uoi.cs.pythia.decisiontree" project="Pythia" 
+  <package id="3" language="java" name="gr.uoi.cs.pythia.decisiontree" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/decisiontree" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="570" y="656"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="5" language="java" name="gr.uoi.cs.pythia.clustering" project="Pythia" 
-    file="/Pythia/src/main/java/gr/uoi/cs/pythia/clustering" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="1326" y="653"/>    
-    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
-  </package>  
-  <package id="6" language="java" name="gr.uoi.cs.pythia.report" project="Pythia" 
+  <package id="4" language="java" name="gr.uoi.cs.pythia.report" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/report" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="1214" y="310"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="7" language="java" name="gr.uoi.cs.pythia.engine" project="Pythia" 
+  <package id="5" language="java" name="gr.uoi.cs.pythia.engine" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/engine" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="965" y="273"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="8" language="java" name="gr.uoi.cs.pythia.config" project="Pythia" 
+  <package id="6" language="java" name="gr.uoi.cs.pythia.config" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/config" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="470" y="207"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="9" language="java" name="gr.uoi.cs.pythia.writer" project="Pythia" 
+  <package id="7" language="java" name="gr.uoi.cs.pythia.writer" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/writer" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="545" y="350"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="10" language="java" name="gr.uoi.cs.pythia.descriptivestatistics" project="Pythia" 
+  <package id="8" language="java" name="gr.uoi.cs.pythia.descriptivestatistics" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/descriptivestatistics" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="654" y="600"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="11" language="java" name="gr.uoi.cs.pythia.client" project="Pythia" 
+  <package id="9" language="java" name="gr.uoi.cs.pythia.client" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/client" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="1008" y="73"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="12" language="java" name="gr.uoi.cs.pythia.regression" project="Pythia" 
+  <package id="10" language="java" name="gr.uoi.cs.pythia.regression" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/regression" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="1399" y="713"/>    
+    <position height="-1" width="-1" x="1392" y="764"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="13" language="java" name="gr.uoi.cs.pythia.highlights" project="Pythia" 
+  <package id="11" language="java" name="gr.uoi.cs.pythia.highlights" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/highlights" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="896" y="601"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="14" language="java" name="gr.uoi.cs.pythia.patterns" project="Pythia" 
+  <package id="12" language="java" name="gr.uoi.cs.pythia.patterns" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="1201" y="601"/>    
+    <position height="-1" width="-1" x="1285" y="625"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="15" language="java" name="gr.uoi.cs.pythia.util" project="Pythia" 
+  <package id="13" language="java" name="gr.uoi.cs.pythia.util" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/util" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="311" y="526"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="16" language="java" name="gr.uoi.cs.pythia.labeling" project="Pythia" 
+  <package id="14" language="java" name="gr.uoi.cs.pythia.labeling" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/labeling" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="1154" y="887"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="17" language="java" name="gr.uoi.cs.pythia.correlations" project="Pythia" 
+  <package id="15" language="java" name="gr.uoi.cs.pythia.correlations" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/correlations" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="1055" y="541"/>    
+    <position height="-1" width="-1" x="1052" y="512"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="18" language="java" name="gr.uoi.cs.pythia.cardinalities" project="Pythia" 
+  <package id="16" language="java" name="gr.uoi.cs.pythia.cardinalities" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/cardinalities" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="480" y="719"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="19" language="java" name="gr.uoi.cs.pythia.outliers" project="Pythia" 
+  <package id="17" language="java" name="gr.uoi.cs.pythia.outliers" project="Pythia" 
     file="/Pythia/src/main/java/gr/uoi/cs/pythia/outliers" binary="false" corner="BOTTOM_RIGHT">    
     <position height="-1" width="-1" x="386" y="776"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <dependency id="20">    
-    <end type="SOURCE" refId="3"/>    
-    <end type="TARGET" refId="15"/>  
-  </dependency>  
+  <package id="18" language="java" name="gr.uoi.cs.pythia.clustering" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/clustering" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="1221" y="568"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="19" language="java" name="gr.uoi.cs.pythia.patterns.dominance" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/patterns/dominance" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="1361" y="686"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="20" language="java" name="gr.uoi.cs.pythia.model" project="Pythia" 
+    file="/Pythia/src/main/java/gr/uoi/cs/pythia/model" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="992" y="772"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
   <dependency id="21">    
-    <bendpoint x="1496" y="404"/>    
-    <bendpoint x="1497" y="744"/>    
-    <end type="SOURCE" refId="6"/>    
-    <end type="TARGET" refId="1"/>  
-  </dependency>  
-  <dependency id="22">    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="13"/>  
-  </dependency>  
-  <dependency id="23">    
-    <bendpoint x="930" y="170"/>    
-    <end type="SOURCE" refId="11"/>    
-    <end type="TARGET" refId="7"/>  
-  </dependency>  
-  <dependency id="24">    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="15"/>  
-  </dependency>  
-  <dependency id="25">    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="2"/>  
-  </dependency>  
-  <dependency id="26">    
-    <end type="SOURCE" refId="10"/>    
-    <end type="TARGET" refId="1"/>  
-  </dependency>  
-  <dependency id="27">    
-    <end type="SOURCE" refId="7"/>    
+    <end type="SOURCE" refId="5"/>    
     <end type="TARGET" refId="6"/>  
   </dependency>  
-  <dependency id="28">    
-    <end type="SOURCE" refId="14"/>    
-    <end type="TARGET" refId="1"/>  
+  <dependency id="22">    
+    <end type="SOURCE" refId="20"/>    
+    <end type="TARGET" refId="14"/>  
   </dependency>  
-  <dependency id="29">    
+  <dependency id="23">    
     <end type="SOURCE" refId="5"/>    
     <end type="TARGET" refId="1"/>  
   </dependency>  
-  <dependency id="30">    
-    <end type="SOURCE" refId="11"/>    
-    <end type="TARGET" refId="17"/>  
+  <dependency id="24">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="4"/>  
   </dependency>  
-  <dependency id="31">    
+  <dependency id="25">    
     <end type="SOURCE" refId="4"/>    
-    <end type="TARGET" refId="16"/>  
+    <end type="TARGET" refId="20"/>  
   </dependency>  
-  <dependency id="32">    
-    <end type="SOURCE" refId="19"/>    
-    <end type="TARGET" refId="15"/>  
+  <dependency id="26">    
+    <end type="SOURCE" refId="15"/>    
+    <end type="TARGET" refId="13"/>  
   </dependency>  
-  <dependency id="33">    
-    <end type="SOURCE" refId="4"/>    
-    <end type="TARGET" refId="1"/>  
+  <dependency id="27">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="13"/>  
   </dependency>  
-  <dependency id="34">    
-    <bendpoint x="416" y="526"/>    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="19"/>  
-  </dependency>  
-  <dependency id="35">    
-    <end type="SOURCE" refId="3"/>    
-    <end type="TARGET" refId="1"/>  
-  </dependency>  
-  <dependency id="36">    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="17"/>  
-  </dependency>  
-  <dependency id="37">    
+  <dependency id="28">    
     <bendpoint x="1540" y="306"/>    
     <bendpoint x="1542" y="866"/>    
-    <end type="SOURCE" refId="11"/>    
-    <end type="TARGET" refId="16"/>  
+    <end type="SOURCE" refId="9"/>    
+    <end type="TARGET" refId="14"/>  
   </dependency>  
-  <dependency id="38">    
-    <end type="SOURCE" refId="11"/>    
-    <end type="TARGET" refId="6"/>  
+  <dependency id="29">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="7"/>  
   </dependency>  
-  <dependency id="39">    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="1"/>  
+  <dependency id="30">    
+    <bendpoint x="642" y="528"/>    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="8"/>  
   </dependency>  
-  <dependency id="40">    
-    <bendpoint x="216" y="147"/>    
-    <bendpoint x="215" y="825"/>    
-    <bendpoint x="735" y="858"/>    
-    <end type="SOURCE" refId="11"/>    
-    <end type="TARGET" refId="1"/>  
+  <dependency id="31">    
+    <bendpoint x="416" y="526"/>    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="17"/>  
   </dependency>  
-  <dependency id="41">    
-    <end type="SOURCE" refId="11"/>    
-    <end type="TARGET" refId="12"/>  
+  <dependency id="32">    
+    <bendpoint x="824" y="667"/>    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="20"/>  
   </dependency>  
-  <dependency id="42">    
-    <end type="SOURCE" refId="17"/>    
-    <end type="TARGET" refId="1"/>  
-  </dependency>  
-  <dependency id="43">    
-    <end type="SOURCE" refId="12"/>    
-    <end type="TARGET" refId="1"/>  
-  </dependency>  
-  <dependency id="44">    
-    <end type="SOURCE" refId="7"/>    
+  <dependency id="33">    
+    <bendpoint x="493" y="552"/>    
+    <bendpoint x="501" y="604"/>    
+    <end type="SOURCE" refId="5"/>    
     <end type="TARGET" refId="3"/>  
   </dependency>  
-  <dependency id="45">    
-    <end type="SOURCE" refId="13"/>    
-    <end type="TARGET" refId="1"/>  
+  <dependency id="34">    
+    <bendpoint x="930" y="170"/>    
+    <end type="SOURCE" refId="9"/>    
+    <end type="TARGET" refId="5"/>  
   </dependency>  
-  <dependency id="46">    
-    <bendpoint x="642" y="528"/>    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="10"/>  
+  <dependency id="35">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="20"/>  
   </dependency>  
-  <dependency id="47">    
+  <dependency id="36">    
     <bendpoint x="1300" y="250"/>    
     <bendpoint x="1518" y="330"/>    
     <bendpoint x="1517" y="834"/>    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="16"/>  
-  </dependency>  
-  <dependency id="48">    
-    <end type="SOURCE" refId="13"/>    
-    <end type="TARGET" refId="15"/>  
-  </dependency>  
-  <dependency id="49">    
-    <bendpoint x="1481" y="524"/>    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="12"/>  
-  </dependency>  
-  <dependency id="50">    
-    <bendpoint x="1172" y="524"/>    
-    <end type="SOURCE" refId="7"/>    
+    <end type="SOURCE" refId="5"/>    
     <end type="TARGET" refId="14"/>  
   </dependency>  
-  <dependency id="51">    
+  <dependency id="37">    
+    <end type="SOURCE" refId="10"/>    
+    <end type="TARGET" refId="20"/>  
+  </dependency>  
+  <dependency id="38">    
+    <end type="SOURCE" refId="11"/>    
+    <end type="TARGET" refId="13"/>  
+  </dependency>  
+  <dependency id="39">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="11"/>  
+  </dependency>  
+  <dependency id="40">    
+    <end type="SOURCE" refId="19"/>    
+    <end type="TARGET" refId="20"/>  
+  </dependency>  
+  <dependency id="41">    
+    <end type="SOURCE" refId="9"/>    
+    <end type="TARGET" refId="20"/>  
+  </dependency>  
+  <dependency id="42">    
     <end type="SOURCE" refId="17"/>    
+    <end type="TARGET" refId="20"/>  
+  </dependency>  
+  <dependency id="43">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="20"/>  
+  </dependency>  
+  <dependency id="44">    
+    <end type="SOURCE" refId="9"/>    
     <end type="TARGET" refId="15"/>  
   </dependency>  
-  <dependency id="52">    
-    <bendpoint x="1221" y="482"/>    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="5"/>  
+  <dependency id="45">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="13"/>  
   </dependency>  
-  <dependency id="53">    
-    <bendpoint x="1050" y="813"/>    
-    <end type="SOURCE" refId="1"/>    
-    <end type="TARGET" refId="16"/>  
+  <dependency id="46">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="2"/>  
   </dependency>  
-  <dependency id="54">    
-    <bendpoint x="493" y="552"/>    
-    <bendpoint x="501" y="604"/>    
-    <end type="SOURCE" refId="7"/>    
+  <dependency id="47">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="18"/>  
+  </dependency>  
+  <dependency id="48">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="19"/>  
+  </dependency>  
+  <dependency id="49">    
+    <end type="SOURCE" refId="9"/>    
     <end type="TARGET" refId="4"/>  
   </dependency>  
+  <dependency id="50">    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="13"/>  
+  </dependency>  
+  <dependency id="51">    
+    <bendpoint x="1504" y="350"/>    
+    <bendpoint x="1507" y="716"/>    
+    <end type="SOURCE" refId="9"/>    
+    <end type="TARGET" refId="10"/>  
+  </dependency>  
+  <dependency id="52">    
+    <bendpoint x="1358" y="545"/>    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="12"/>  
+  </dependency>  
+  <dependency id="53">    
+    <bendpoint x="312" y="164"/>    
+    <end type="SOURCE" refId="9"/>    
+    <end type="TARGET" refId="13"/>  
+  </dependency>  
+  <dependency id="54">    
+    <bendpoint x="819" y="848"/>    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="14"/>  
+  </dependency>  
   <dependency id="55">    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="9"/>  
+    <end type="SOURCE" refId="15"/>    
+    <end type="TARGET" refId="20"/>  
   </dependency>  
   <dependency id="56">    
-    <end type="SOURCE" refId="19"/>    
-    <end type="TARGET" refId="1"/>  
+    <bendpoint x="1395" y="515"/>    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="19"/>  
   </dependency>  
   <dependency id="57">    
-    <bendpoint x="312" y="164"/>    
-    <end type="SOURCE" refId="11"/>    
-    <end type="TARGET" refId="15"/>  
+    <end type="SOURCE" refId="18"/>    
+    <end type="TARGET" refId="20"/>  
   </dependency>  
   <dependency id="58">    
-    <end type="SOURCE" refId="4"/>    
-    <end type="TARGET" refId="15"/>  
+    <bendpoint x="1474" y="471"/>    
+    <end type="SOURCE" refId="9"/>    
+    <end type="TARGET" refId="19"/>  
   </dependency>  
   <dependency id="59">    
     <bendpoint x="457" y="537"/>    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="18"/>  
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="16"/>  
   </dependency>  
   <dependency id="60">    
-    <end type="SOURCE" refId="7"/>    
-    <end type="TARGET" refId="8"/>  
+    <end type="SOURCE" refId="11"/>    
+    <end type="TARGET" refId="20"/>  
+  </dependency>  
+  <dependency id="61">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="15"/>  
+  </dependency>  
+  <dependency id="62">    
+    <bendpoint x="1481" y="524"/>    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="10"/>  
+  </dependency>  
+  <dependency id="63">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="20"/>  
+  </dependency>  
+  <dependency id="64">    
+    <end type="SOURCE" refId="17"/>    
+    <end type="TARGET" refId="13"/>  
+  </dependency>  
+  <dependency id="65">    
+    <end type="SOURCE" refId="8"/>    
+    <end type="TARGET" refId="20"/>  
   </dependency>  
   <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
     sort-features="false" accessors="true" visibility="true">    
