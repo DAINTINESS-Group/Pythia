@@ -8,7 +8,8 @@ import org.junit.runners.Suite.SuiteClasses;
 @RunWith(Suite.class)
 @SuiteClasses({
         TxtReportTests.class,
-        MdReportTests.class
+        MdReportTests.class,
+        JsonReportTests.class
 })
 public class AllReportTests {
 
