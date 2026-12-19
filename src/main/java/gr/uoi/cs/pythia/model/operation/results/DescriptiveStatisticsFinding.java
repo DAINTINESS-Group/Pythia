@@ -1,6 +1,6 @@
 package gr.uoi.cs.pythia.model.operation.results;
 
-import gr.uoi.cs.pythia.model.DescriptiveStatisticsProfile;
+import gr.uoi.cs.pythia.model.descriptivestatistics.DescriptiveStatisticsProfile;
 
 //represents the descriptive statistics of a column
 public class DescriptiveStatisticsFinding {

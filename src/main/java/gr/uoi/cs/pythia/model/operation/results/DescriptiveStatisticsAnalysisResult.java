@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.model.operation.results;
 
 import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.DescriptiveStatisticsProfile;
+import gr.uoi.cs.pythia.model.descriptivestatistics.DescriptiveStatisticsProfile;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,7 +1,7 @@
 package gr.uoi.cs.pythia.model.operation.results;
 
 import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.OutlierProfile;
+import gr.uoi.cs.pythia.model.outlier.OutlierProfile;
 import gr.uoi.cs.pythia.model.outlier.OutlierResult;
 import gr.uoi.cs.pythia.model.outlier.OutlierType;
 

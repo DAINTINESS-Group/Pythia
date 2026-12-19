@@ -2,7 +2,7 @@ package gr.uoi.cs.pythia.model.operation.results;
 
 import gr.uoi.cs.pythia.correlations.CorrelationsMethod;
 import gr.uoi.cs.pythia.model.Column;
-import gr.uoi.cs.pythia.model.CorrelationsProfile;
+import gr.uoi.cs.pythia.model.correlations.CorrelationsProfile;
 
 import java.util.ArrayList;
 import java.util.List;
